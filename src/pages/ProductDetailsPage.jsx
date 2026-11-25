@@ -28,10 +28,16 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
   const relatedProducts = products.filter(p => p.slug !== productSlug);
   
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
+  const [isGalleryPaused, setIsGalleryPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState('description');
   const [openFAQ, setOpenFAQ] = useState(null);
   const sectionRefs = useRef({});
+  const galleryFocusRef = useRef(false);
 
   const tabs = ['description', 'benefits', 'ingredients', 'comparison', 'reviews', 'faq'];
 
@@ -66,10 +72,12 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
   };
 
   const showPreviousImage = () => {
+    setSlideDirection(-1);
     setCurrentImageIndex((index) => (index - 1 + product.images.length) % product.images.length);
   };
 
   const showNextImage = () => {
+    setSlideDirection(1);
     setCurrentImageIndex((index) => (index + 1) % product.images.length);
   };
 
@@ -112,6 +120,39 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
       });
     };
   }, []);
+
+  useEffect(() => {
+    setCurrentImageIndex(0);
+    setSlideDirection(1);
+    setIsGalleryPaused(false);
+  }, [productSlug]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePreference = (event) => setPrefersReducedMotion(event.matches);
+    setPrefersReducedMotion(mediaQuery.matches);
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener('change', updatePreference);
+    } else {
+      mediaQuery.addListener(updatePreference);
+    }
+    return () => {
+      if (mediaQuery.removeEventListener) {
+        mediaQuery.removeEventListener('change', updatePreference);
+      } else {
+        mediaQuery.removeListener(updatePreference);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!product || product.images.length < 2 || isGalleryPaused || prefersReducedMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setSlideDirection(1);
+      setCurrentImageIndex((index) => (index + 1) % product.images.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [product, productSlug, currentImageIndex, isGalleryPaused, prefersReducedMotion]);
 
   const benefits = [
     {
@@ -206,15 +247,44 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
         {/* Main Product Section - Three Column Layout */}
         <div className="product-details-main">
           {/* Column 1: Product Gallery */}
-          <div className="product-details-gallery">
-            <div className="product-details-main-image-wrapper">
-              <motion.img
-                src={product.images[currentImageIndex]}
-                alt={product.name}
-                className="product-details-main-image"
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.4 }}
-              />
+          <div
+            className="product-details-gallery"
+            onFocusCapture={() => {
+              galleryFocusRef.current = true;
+              setIsGalleryPaused(true);
+            }}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                galleryFocusRef.current = false;
+                setIsGalleryPaused(Boolean(event.currentTarget.querySelector('.product-details-main-image-wrapper')?.matches(':hover')));
+              }
+            }}
+          >
+            <div
+              className="product-details-main-image-wrapper"
+              onMouseEnter={() => setIsGalleryPaused(true)}
+              onMouseLeave={() => setIsGalleryPaused(galleryFocusRef.current)}
+            >
+              <AnimatePresence initial={false} custom={slideDirection} mode="sync">
+                <motion.img
+                  key={`${productSlug}-${currentImageIndex}`}
+                  src={product.images[currentImageIndex]}
+                  alt={product.name}
+                  className="product-details-main-image"
+                  custom={slideDirection}
+                  style={{ gridArea: '1 / 1' }}
+                  variants={{
+                    enter: (direction) => ({ x: prefersReducedMotion ? 0 : `${direction * 100}%` }),
+                    center: { x: 0 },
+                    exit: (direction) => ({ x: prefersReducedMotion ? 0 : `${direction * -100}%` })
+                  }}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ scale: 1.02, transition: { duration: 0.4 } }}
+                />
+              </AnimatePresence>
               <button
                 type="button"
                 className="product-gallery-arrow product-gallery-arrow-previous"
@@ -239,7 +309,10 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                   className={`product-details-thumbnail ${
                     index === currentImageIndex ? 'active' : ''
                   }`}
-                  onClick={() => setCurrentImageIndex(index)}
+                  onClick={() => {
+                    setSlideDirection(index >= currentImageIndex ? 1 : -1);
+                    setCurrentImageIndex(index);
+                  }}
                 >
                   <img src={img} alt={`${product.name} view ${index + 1}`} />
                 </button>
