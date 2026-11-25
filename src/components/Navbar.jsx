@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiShoppingCart, FiInstagram, FiMenu, FiX } from 'react-icons/fi'
+import { FiShoppingCart, FiInstagram, FiMenu, FiX, FiUser } from 'react-icons/fi'
+import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { useProfile } from '../context/ProfileContext'
 import './Navbar.css'
 
 const Navbar = () => {
@@ -10,6 +12,7 @@ const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true)
   const [lastScrollY, setLastScrollY] = useState(0)
   const { cartCount, setIsCartOpen } = useCart()
+  const { profile } = useProfile()
 
   const navLinks = [
     { href: '#products', label: 'Products' },
@@ -92,6 +95,7 @@ const Navbar = () => {
           >
             <FiInstagram size={24} />
           </a>
+          {profile && <Link to="/profile" className="navbar-icon profile-nav-link" aria-label="My profile" title="My Profile"><FiUser size={22} /><span>Profile</span></Link>}
           
           <button 
             className="navbar-icon cart-icon"
