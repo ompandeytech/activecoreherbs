@@ -1,129 +1,95 @@
-import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { FiMessageSquare, FiStar, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import React, { useMemo, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { FiStar, FiX } from 'react-icons/fi'
 import './Testimonials.css'
 
-const Testimonials = () => {
-  const [currentTestimonial, setCurrentTestimonial] = useState(0)
+const ROW_COUNT = 3
 
-  const testimonials = [
-    {
-      name: 'Arjun Mehta',
-      location: 'Mumbai',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80',
-      text: 'Active Core Herbs fits well into my daily routine. I feel more balanced through busy workdays, and the product quality feels consistent every time.'
-    },
-    {
-      name: 'Rahul Verma',
-      location: 'Delhi',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80',
-      text: 'I wanted a simple herbal supplement for overall wellness, and this has been easy to use daily. The packaging is premium and delivery was smooth.'
-    },
-    {
-      name: 'Karan Malhotra',
-      location: 'Bangalore',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80',
-      text: 'I like that it feels clean and practical, without being overcomplicated. It has become part of my morning routine for general vitality and wellness support.'
-    },
-    {
-      name: 'Vikram Singh',
-      location: 'Chennai',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80',
-      text: 'The capsules are easy to take and the blend feels thoughtfully made. I appreciate having a natural option that supports my everyday wellness goals.'
-    },
-    {
-      name: 'Rohan Nair',
-      location: 'Kolkata',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80',
-      text: 'Good experience overall. The product feels reliable, the instructions are clear, and it is a comfortable addition to my men\'s wellness routine.'
-    }
-  ]
+const Testimonials = ({ testimonials = [], sectionRef, sectionId = 'testimonials' }) => {
+  const [selectedReview, setSelectedReview] = useState(null)
+  const reduceMotion = useReducedMotion()
 
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)
-  }
+  const rows = useMemo(() => Array.from({ length: ROW_COUNT }, (_, rowIndex) => {
+    const offset = rowIndex % testimonials.length
+    const ordered = [...testimonials.slice(offset), ...testimonials.slice(0, offset)]
+    return [...ordered, ...ordered]
+  }), [testimonials])
 
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length)
-  }
+  if (!testimonials.length) return null
 
-  return (
-    <section id="testimonials" className="section testimonials">
-      <div className="container">
-        <motion.h2
-          className="section-title"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          What Our Customers Say
-        </motion.h2>
-        <motion.p
-          className="section-subtitle"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          Real stories from real people who have experienced the transformative power of our herbal products
-        </motion.p>
+  const closeReview = () => setSelectedReview(null)
+  const stars = (rating = 0) => <span className="testimonial-marquee-stars" aria-label={`${rating} out of 5 stars`}>
+    {Array.from({ length: 5 }, (_, index) => <FiStar key={index} className={index < rating ? 'is-filled' : ''} aria-hidden="true" />)}
+  </span>
 
-        <div className="testimonials-slider">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentTestimonial}
-              className="testimonial-card"
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -100 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="testimonial-icon">
-                <FiMessageSquare size={40} />
-              </div>
-              <p className="testimonial-text">{testimonials[currentTestimonial].text}</p>
-              <div className="testimonial-author">
-                <img src={testimonials[currentTestimonial].image} alt={testimonials[currentTestimonial].name} className="author-image" />
-                <div className="author-info">
-                  <h4 className="author-name">{testimonials[currentTestimonial].name}</h4>
-                  <p className="author-location">{testimonials[currentTestimonial].location}</p>
-                  <div className="author-rating">
-                    {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
-                      <FiStar key={i} size={16} fill="currentColor" />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="testimonial-controls">
-            <button className="control-btn" onClick={prevTestimonial}>
-              <FiChevronLeft size={24} />
-            </button>
-            <div className="testimonial-dots">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  className={`testimonial-dot ${index === currentTestimonial ? 'active' : ''}`}
-                  onClick={() => setCurrentTestimonial(index)}
-                />
-              ))}
-            </div>
-            <button className="control-btn" onClick={nextTestimonial}>
-              <FiChevronRight size={24} />
-            </button>
+  return <>
+    <section id={sectionId} className="testimonial-marquee-section" ref={sectionRef}>
+      <header className="testimonial-marquee-heading">
+        <span className="testimonial-marquee-eyebrow">COMMUNITY STORIES</span>
+        <h2>What Our Customers Say</h2>
+        <p>Real experiences from our wellness community</p>
+      </header>
+      <div className="testimonial-marquee-rows">
+        {rows.map((row, rowIndex) => <div className={`testimonial-marquee-row row-${rowIndex + 1}`} key={`row-${rowIndex + 1}`}>
+          <div className="testimonial-marquee-track">
+            {row.map((review, index) => {
+              const clone = index >= testimonials.length
+              const rating = Number(review.rating) || 0
+              const fullReview = review.text || review.review || ''
+              const initial = review.name?.trim()?.split(/\s+/)[0]?.[0]?.toUpperCase() || '?'
+              return <button
+                className="testimonial-marquee-card"
+                type="button"
+                key={`${rowIndex}-${review.name}-${index}`}
+                onClick={() => setSelectedReview(review)}
+                tabIndex={clone ? -1 : 0}
+                aria-hidden={clone || undefined}
+                aria-label={`Read full review by ${review.name}`}
+              >
+                <span className="testimonial-marquee-card-rating">{stars(rating)}</span>
+                <span className="testimonial-marquee-review">“{fullReview}”</span>
+                <span className="testimonial-marquee-author">
+                  <span className="testimonial-marquee-avatar" aria-hidden="true">{initial}</span>
+                  <span className="testimonial-marquee-author-copy"><strong>{review.name}</strong><small>{review.role || 'Customer'}</small></span>
+                </span>
+              </button>
+            })}
           </div>
-        </div>
+        </div>)}
       </div>
     </section>
-  )
+
+    <AnimatePresence>
+      {selectedReview && <motion.div
+        className="testimonial-review-backdrop"
+        role="presentation"
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.22 }}
+        onMouseDown={event => event.target === event.currentTarget && closeReview()}
+      >
+        <motion.section
+          className="testimonial-review-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="testimonial-review-name"
+          initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.985 }}
+          transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <button className="testimonial-review-close" type="button" onClick={closeReview} aria-label="Close customer review"><FiX /></button>
+          <div className="testimonial-review-profile">
+            <span className="testimonial-marquee-avatar modal-avatar" aria-hidden="true">{selectedReview.name?.trim()?.split(/\s+/)[0]?.[0]?.toUpperCase() || '?'}</span>
+            <div><h3 id="testimonial-review-name">{selectedReview.name}</h3><p>{selectedReview.role || 'Customer'}</p></div>
+          </div>
+          {stars(Number(selectedReview.rating) || 0)}
+          <p className="testimonial-review-full">“{selectedReview.text || selectedReview.review || ''}”</p>
+        </motion.section>
+      </motion.div>}
+    </AnimatePresence>
+  </>
 }
 
 export default Testimonials

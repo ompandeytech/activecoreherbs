@@ -27,5 +27,10 @@ export const ProfileProvider = ({ children }) => {
     return nextProfile
   }
 
-  return <ProfileContext.Provider value={{ profile, saveProfile }}>{children}</ProfileContext.Provider>
+  const logout = () => {
+    localStorage.removeItem(PROFILE_KEY)
+    setProfile(null)
+  }
+
+  return <ProfileContext.Provider value={{ profile, saveProfile, logout }}>{children}</ProfileContext.Provider>
 }

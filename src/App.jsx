@@ -6,6 +6,13 @@ import ProductDetailsPage from './pages/ProductDetailsPage';
 import FloatingSocialWidget from './components/FloatingSocialWidget';
 import RegistrationPopup from './components/RegistrationPopup';
 import ProfilePage from './pages/ProfilePage';
+import AccountSettingsPage from './pages/AccountSettingsPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import DisclaimerPage from './pages/DisclaimerPage';
+import TermsConditionsPage from './pages/TermsConditionsPage';
+import CancellationRefundPolicyPage from './pages/CancellationRefundPolicyPage';
+import ShippingPolicyPage from './pages/ShippingPolicyPage';
+import ContactPage from './pages/ContactPage';
 import { ProfileProvider } from './context/ProfileContext';
 
 function App() {
@@ -16,7 +23,16 @@ function App() {
       <RegistrationPopup />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/register" element={null} />
         <Route path="/product/:slug" element={<ProductDetailsPage />} />
+        <Route path="/account-settings" element={<AccountSettingsPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/disclaimer" element={<DisclaimerPage />} />
+        <Route path="/terms-and-conditions" element={<TermsConditionsPage />} />
+        <Route path="/cancellation-refund-policy" element={<CancellationRefundPolicyPage />} />
+        <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/profile/orders/:orderId" element={<ProfilePage />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Routes>
     </CartProvider>

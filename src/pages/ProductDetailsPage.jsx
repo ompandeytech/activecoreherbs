@@ -2,19 +2,30 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowLeft, FiShoppingCart, FiChevronDown, FiCheck, FiStar, FiTruck, FiShield, FiCreditCard, FiMail, FiPhone, FiUser, FiTrendingUp, FiHeart, FiDroplet, FiActivity, FiAward, FiChevronLeft, FiChevronRight, FiSearch, FiClock, FiWind } from 'react-icons/fi';
-import { FaCartShopping, FaBagShopping, FaLeaf, FaLock, FaTruck, FaLeaf as FaLeaf6, FaBolt, FaHandFist, FaPersonRunning, FaShieldHalved, FaArrowRight, FaSpoon, FaMars, FaSeedling, FaMountain, FaCircleDot } from 'react-icons/fa6';
+import { FaCartShopping, FaBagShopping, FaLeaf, FaLock, FaTruck, FaLeaf as FaLeaf6, FaBolt, FaHandFist, FaPersonRunning, FaShieldHalved, FaArrowRight, FaSpoon, FaMars } from 'react-icons/fa6';
 import { getDiscountPercentage, products } from '../data/products';
 import { useCart } from '../context/CartContext';
 import AnnouncementBar from '../components/AnnouncementBar';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import Testimonials from '../components/Testimonials';
 import CartDrawer from '../components/CartDrawer';
 import CheckoutModal from '../components/CheckoutModal';
 import img1 from '../assets/images/img1.png';
 import img7 from '../assets/images/img7.png';
 import blackProductImage from '../assets/images/black.png';
 import img6 from '../assets/images/img6.png';
+import ashwagandhaFallback from '../assets/herbs/ashwagandha.jpg';
+import shatavariFallback from '../assets/herbs/shatavari.jpg';
+import safedMusliFallback from '../assets/herbs/safed-musli.jpg';
+import gokhruFallback from '../assets/herbs/gokhru.jpg';
+import kaunchBeejFallback from '../assets/herbs/kaunch-beej.jpg';
+import vidarikandFallback from '../assets/herbs/vidarikand.jpg';
+import shilajitFallback from '../assets/herbs/shilajit.jpg';
+import amalakiFallback from '../assets/herbs/amalaki.jpg';
 import './ProductDetailsPage.css';
+
+const whyLovePhrases = ['Pure & Safe', 'For Your Daily Wellness'];
 
 const ProductDetailsPage = ({ useDefaultProduct = false }) => {
   const { slug } = useParams();
@@ -35,11 +46,32 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
   );
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState('description');
+  const [whyLovePhraseIndex, setWhyLovePhraseIndex] = useState(0);
+  const [herbBlendEntered, setHerbBlendEntered] = useState(false);
   const [openFAQ, setOpenFAQ] = useState(null);
   const sectionRefs = useRef({});
   const galleryFocusRef = useRef(false);
 
   const tabs = ['description', 'benefits', 'ingredients', 'comparison', 'reviews', 'faq'];
+
+  const herbBlendReveal = (delay = 0, distance = 18, heading = false) => ({
+    initial: prefersReducedMotion ? false : {
+      opacity: 0,
+      y: distance,
+      ...(heading ? { clipPath: 'inset(0 0 65% 0)' } : {}),
+    },
+    whileInView: {
+      opacity: 1,
+      y: 0,
+      ...(heading ? { clipPath: 'inset(0 0 0% 0)' } : {}),
+    },
+    viewport: { once: true, amount: 0.22 },
+    transition: {
+      duration: prefersReducedMotion ? 0 : heading ? 0.9 : 0.7,
+      delay: prefersReducedMotion ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  });
 
   if (!product) {
     return (
@@ -146,6 +178,17 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
   }, []);
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setWhyLovePhraseIndex(0);
+      return undefined;
+    }
+    const timer = window.setInterval(() => {
+      setWhyLovePhraseIndex(index => (index + 1) % whyLovePhrases.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
     if (!product || product.images.length < 2 || isGalleryPaused || prefersReducedMotion) return undefined;
     const timer = window.setInterval(() => {
       setSlideDirection(1);
@@ -188,14 +231,14 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
   ];
 
   const ingredients = [
-    { name: "Ashwagandha", botanical: "Withania somnifera", desc: "Reduces stress & anxiety", icon: <FaLeaf /> },
-    { name: "Shatavari", botanical: "Asparagus racemosus", desc: "Supports vitality", icon: <FaLeaf /> },
-    { name: "Safed Musli", botanical: "Chlorophytum borivilianum", desc: "Enhances strength", icon: <FaLeaf /> },
-    { name: "Gokhru", botanical: "Tribulus terrestris", desc: "Supports wellness", icon: <FaLeaf /> },
-    { name: "Kaunch Beej", botanical: "Mucuna pruriens", desc: "Natural vitality", icon: <FaSeedling /> },
-    { name: "Vidarikand", botanical: "Pueraria tuberosa", desc: "Traditional herb", icon: <FaSeedling /> },
-    { name: "Shilajit", botanical: "Asphaltum punjabianum", desc: "Enhances vitality", icon: <FaMountain /> },
-    { name: "Amalaki", botanical: "Phyllanthus emblica", desc: "Rich in Vitamin C", icon: <FaCircleDot /> }
+    { name: "Ashwagandha", botanical: "Withania somnifera", desc: "Reduces stress & anxiety", image: "https://i.pinimg.com/1200x/39/34/68/393468c680fdf3b38f72dfa384c9d895.jpg", fallback: ashwagandhaFallback },
+    { name: "Shatavari", botanical: "Asparagus racemosus", desc: "Supports vitality", image: "https://i.pinimg.com/736x/48/f3/6b/48f36be1c698efbb3e1ffac65909128c.jpg", fallback: shatavariFallback },
+    { name: "Safed Musli", botanical: "Chlorophytum borivilianum", desc: "Enhances strength", image: "https://i.pinimg.com/736x/70/83/e0/7083e0644aa80800053c388ff66386ae.jpg", fallback: safedMusliFallback },
+    { name: "Gokhru", botanical: "Tribulus terrestris", desc: "Supports wellness", image: "https://i.pinimg.com/1200x/e3/24/ff/e324ff2eea714a37807b74923b6cbcba.jpg", fallback: gokhruFallback },
+    { name: "Kaunch Beej", botanical: "Mucuna pruriens", desc: "Natural vitality", image: "https://cdn.shopify.com/s/files/1/0586/8234/3501/files/kaunch-beej.jpg?v=1767155054", fallback: kaunchBeejFallback },
+    { name: "Vidarikand", botanical: "Pueraria tuberosa", desc: "Traditional herb", image: "https://5.imimg.com/data5/SELLER/Default/2025/8/540061083/GJ/VK/DZ/48834380/dried-vidarikand-roots-1000x1000.jpeg", fallback: vidarikandFallback },
+    { name: "Shilajit", botanical: "Asphaltum punjabianum", desc: "Enhances vitality", image: "https://wellbeingnutrition.com/cdn/shop/files/white-bowl-dried-plum-fruits-placed-white-background-high-quality-photo.jpg?v=1744800058", fallback: shilajitFallback },
+    { name: "Amalaki", botanical: "Phyllanthus emblica", desc: "Rich in Vitamin C", image: "https://www.muniyalayurveda.in/cdn/shop/articles/c4c983e85efa1cccba5d9a9299e2811d_1200x.jpg?v=1614852029", fallback: amalakiFallback }
   ];
 
   const howItWorks = [
@@ -442,24 +485,38 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
         <div className="premium-sections">
           {/* Product Description - Two Column */}
           <section 
-            className="premium-section" 
+            className="premium-section herbs-blend-section"
             id="description"
             ref={(el) => (sectionRefs.current.description = el)}
           >
-            <div className="description-two-column">
+            <motion.div
+              className="description-two-column"
+              initial={false}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, amount: 0.16 }}
+              onViewportEnter={() => !prefersReducedMotion && setHerbBlendEntered(true)}
+            >
               <div className="description-left">
-                <h2 className="premium-heading">The Essence of Wellness</h2>
-                <p className="premium-description">A premium herbal blend featuring 15 carefully selected herbs.</p>
-                <p className="premium-description">Discover a thoughtfully formulated blend designed to complement your daily wellness routine.</p>
-                <div className="description-highlights">
-                  <span className="highlight-badge">Premium Herbal Formula</span>
-                  <span className="highlight-badge">15 Herbs Blend</span>
-                </div>
+                <motion.h2 className="premium-heading" {...herbBlendReveal(0, 22, true)}>The Essence of Wellness</motion.h2>
+                <motion.p className="premium-description" {...herbBlendReveal(0.16)}>A premium herbal blend featuring 15 carefully selected herbs.</motion.p>
+                <motion.p className="premium-description" {...herbBlendReveal(0.28)}>Discover a thoughtfully formulated blend designed to complement your daily wellness routine.</motion.p>
+                <motion.div className="description-highlights" {...herbBlendReveal(0.38, 14)}>
+                  <motion.span className="highlight-badge premium-formula-badge" {...herbBlendReveal(0.06, 12)}>Premium Herbal Formula</motion.span>
+                  <motion.span className={`highlight-badge ${herbBlendEntered && !prefersReducedMotion ? 'herbs-blend-float' : ''}`} {...herbBlendReveal(0.16, 12)}>15 Herbs Blend</motion.span>
+                </motion.div>
               </div>
               <div className="description-right">
-                <img src={img7} alt="Premium Herbal Formula" className="description-image" />
+                <motion.img
+                  src={img7}
+                  alt="Premium Herbal Formula"
+                  className="description-image"
+                  {...herbBlendReveal(0.24, 8)}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8, scale: 0.94 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.95, delay: prefersReducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+                />
               </div>
-            </div>
+            </motion.div>
           </section>
 
           {/* Why You'll Love It */}
@@ -471,8 +528,21 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                 <span className="why-love-line"></span>
               </h2>
               <h3 className="why-love-headline">
-                <span className="why-love-highlight">100% Natural.</span> Pure & Safe<br />
-                For Your Daily Wellness
+                <span className="why-love-highlight">100% Natural.</span>
+                <span className="why-love-phrase-slot">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={whyLovePhrases[whyLovePhraseIndex]}
+                      className="why-love-rotating-phrase"
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.48, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      {whyLovePhrases[whyLovePhraseIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
               </h3>
               <p className="why-love-description">
                 Active Core Herbs is a premium herbal blend made with <strong className="why-love-bold-highlight">15 carefully selected herbs</strong> to support your energy, stamina, and overall vitality. It's <strong className="why-love-bold-highlight">100% natural, free from harmful chemicals</strong>, <strong className="why-love-bold-highlight">lab tested for quality</strong>, and proudly <strong className="why-love-bold-highlight">made in India</strong> — a trusted addition to your daily wellness routine.
@@ -481,7 +551,7 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                 className="why-love-buy-btn"
                 onClick={handleBuyNow}
               >
-                <FaBagShopping />
+                <FaBagShopping className="why-love-buy-icon" />
                 BUY NOW
                 <FaArrowRight />
               </button>
@@ -544,7 +614,18 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                   className="ingredient-card"
                   whileHover={{ y: -5 }}
                 >
-                  <div className="ingredient-icon">{ingredient.icon}</div>
+                  <div className="ingredient-image-container">
+                    <img
+                      className="ingredient-image"
+                      src={ingredient.image}
+                      alt={ingredient.name}
+                      loading="lazy"
+                      onError={(event) => {
+                        event.currentTarget.onerror = null
+                        event.currentTarget.src = ingredient.fallback
+                      }}
+                    />
+                  </div>
                   <h3 className="ingredient-name">{ingredient.name}</h3>
                   <p className="ingredient-botanical">{ingredient.botanical}</p>
                   <p className="ingredient-desc">{ingredient.desc}</p>
@@ -619,36 +700,11 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
             </div>
           </section>
 
-          {/* Customer Reviews */}
-          <section 
-            className="premium-section" 
-            id="reviews"
-            ref={(el) => (sectionRefs.current.reviews = el)}
-          >
-            <h2 className="premium-heading centered">What Our Customers Say</h2>
-            <div className="reviews-grid">
-              {reviews.map((review, index) => (
-                <div key={index} className="review-card">
-                  <div className="review-header">
-                    <div className="review-avatar">{review.avatar}</div>
-                    <div className="review-info">
-                      <div className="review-name-rating">
-                        <h4 className="review-name">{review.name}</h4>
-                        <div className="review-stars">
-                          {[...Array(5)].map((_, i) => (
-                            <FiStar key={i} className={i < review.rating ? 'filled' : ''} />
-                          ))}
-                        </div>
-                      </div>
-                      {review.verified && <span className="verified-badge">✓ Verified Purchase</span>}
-                      <span className="review-date">{review.date}</span>
-                    </div>
-                  </div>
-                  <p className="review-text">{review.text}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+          <Testimonials
+            testimonials={reviews}
+            sectionId="testimonials"
+            sectionRef={(el) => (sectionRefs.current.reviews = el)}
+          />
 
           {/* FAQ Accordion */}
           <section 

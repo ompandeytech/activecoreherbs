@@ -3,3 +3,47 @@
 .profile-nav-link{gap:6px!important;font-size:.78rem;font-weight:600}.profile-nav-link span{white-space:nowrap}
 @media(max-width:720px){.registration-backdrop{align-items:flex-start;padding:12px;}.registration-modal{grid-template-columns:1fr;width:min(100%,500px);max-height:calc(100dvh - 24px);min-height:0;border-radius:17px}.registration-visual{height:155px;min-height:155px}.registration-visual img{object-position:center 38%}.registration-visual-copy{right:20px;bottom:17px;left:22px}.registration-visual-copy h2{font-size:1.8rem}.registration-content{padding:23px 21px 22px}.registration-content>h2{font-size:1.9rem}.registration-content>p{margin-bottom:16px}.registration-form{gap:10px}.registration-form input{height:40px}.profile-page{padding:32px 16px 60px}.profile-heading{margin-top:28px}.profile-heading h1{font-size:2.5rem}.profile-card,.orders-card{padding:19px 17px}.profile-fields{gap:17px 16px}.profile-detail span{font-size:.83rem}}
 @media(max-width:420px){.registration-form{grid-template-columns:1fr}.registration-wide{grid-column:auto}.profile-fields{grid-template-columns:1fr}.profile-card-heading{align-items:flex-start}.profile-edit{padding:9px;font-size:.72rem}.profile-card-heading strong{font-size:.75rem}}
+
+/* Dedicated registration screen reached from the mobile welcome popup. */
+.registration-mobile-content{display:none}
+.registration-page{min-height:100vh;padding:24px;background:linear-gradient(180deg,#faf7f4 0,#fff 460px)}
+.registration-page-shell{width:min(100%,900px);margin:0 auto}
+.registration-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:9px 0;background:transparent;color:#741725;font-size:.9rem;font-weight:600}
+.registration-page-card{display:grid;grid-template-columns:.8fr 1.2fr;overflow:hidden;border:1px solid #eee3df;border-radius:18px;background:#fff;box-shadow:0 16px 48px rgba(55,22,25,.08)}
+.registration-page-visual{position:relative;min-height:580px;background:#310b12}
+.registration-page-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.registration-page-content{padding:40px 42px}
+.registration-page-content h1{margin-top:8px;color:#210e11;font-size:2.2rem;line-height:1.05}
+.registration-page-content>p{margin:8px 0 23px;color:#70676a;font-size:.9rem}
+.registration-page-content .registration-form{gap:14px}
+.registration-page-content .registration-submit{display:flex;align-items:center;justify-content:center;gap:9px}
+.registration-form-error{color:#b42335!important;font-size:.78rem!important;line-height:1.45}
+.registration-toast{width:max-content;max-width:calc(100vw - 32px);padding:11px 16px;font-size:.8rem}
+
+@media(max-width:720px){
+  .registration-backdrop{align-items:center;padding:16px;overflow-y:auto}
+  .registration-modal{display:block;width:min(100%,360px);max-height:calc(100dvh - 32px);min-height:0;border-radius:19px}
+  .registration-modal .registration-visual{height:158px;min-height:158px}
+  .registration-modal .registration-visual img{object-position:center 38%}
+  .registration-modal .registration-visual-copy{right:18px;bottom:15px;left:20px}
+  .registration-modal .registration-visual-copy span{font-size:.58rem}
+  .registration-modal .registration-visual-copy h2{font-size:1.65rem}
+  .registration-modal .registration-close{top:11px;right:11px;width:36px;height:36px}
+  .registration-modal .registration-content{display:none}
+  .registration-mobile-content{display:block;padding:18px 20px 20px;text-align:center;background:linear-gradient(180deg,#fff 0%,#fcf8f4 100%)}
+  .registration-mobile-content .registration-eyebrow{font-size:.58rem;letter-spacing:.17em}
+  .registration-mobile-content h2{margin-top:7px;color:#32151a;font-family:'Cormorant Garamond',serif;font-size:1.8rem;line-height:1.05}
+  .registration-mobile-content p{margin:7px 0 15px;color:#76696a;font-size:.78rem;line-height:1.5}
+  .registration-mobile-content .registration-submit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;text-transform:none;letter-spacing:.02em}
+  .registration-page{padding:16px 14px 30px}
+  .registration-back{margin-bottom:12px}
+  .registration-page-card{grid-template-columns:1fr;border-radius:15px}
+  .registration-page-visual{min-height:138px;height:138px}
+  .registration-page-content{padding:23px 19px 22px}
+  .registration-page-content h1{font-size:1.9rem}
+  .registration-page-content>p{margin-bottom:18px}
+  .registration-page-content .registration-form{grid-template-columns:1fr;gap:12px}
+  .registration-page-content .registration-wide{grid-column:auto}
+  .registration-page-content .registration-form input{height:44px;font-size:16px}
+  .registration-page-content .registration-submit{min-height:48px}
+}

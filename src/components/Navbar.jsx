@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiShoppingCart, FiInstagram, FiMenu, FiX, FiUser } from 'react-icons/fi'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useProfile } from '../context/ProfileContext'
 import './Navbar.css'
@@ -11,16 +11,30 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
   const [lastScrollY, setLastScrollY] = useState(0)
+  const [isProfileOpen, setIsProfileOpen] = useState(false)
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false)
+  const [logoutConfirmed, setLogoutConfirmed] = useState(false)
   const { cartCount, setIsCartOpen } = useCart()
-  const { profile } = useProfile()
+  const { profile, logout } = useProfile()
+  const location = useLocation()
+  const { pathname } = location
+
+  useEffect(() => {
+    if (!profile) {
+      setIsProfileOpen(false)
+      setIsLogoutModalOpen(false)
+      setLogoutConfirmed(false)
+    }
+  }, [profile])
 
   const navLinks = [
+    { to: '/', label: 'Home' },
     { href: '#products', label: 'Products' },
     { href: '#why-choose-us', label: 'Why Choose Us' },
     { href: '#testimonials', label: 'Testimonials' },
     { href: '#gallery', label: 'Gallery' },
     { href: '#faq', label: 'FAQ' },
-    { href: '#contact', label: 'Contact' }
+    { to: '/contact', label: 'Contact' }
   ]
 
   useEffect(() => {
@@ -55,6 +69,12 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScrollWithThreshold)
   }, [lastScrollY])
 
+  const profileView = location.state?.accountTab || 'profile'
+  const hideMainNavbar = pathname === '/account-settings'
+    || (pathname === '/profile' && ['profile', 'wishlist', 'settings'].includes(profileView))
+
+  if (hideMainNavbar) return null
+
   return (
     <motion.nav
       className={`navbar ${isVisible ? 'navbar-visible' : 'navbar-hidden'}`}
@@ -71,6 +91,11 @@ const Navbar = () => {
         >
           <h1>Active Core Herbs</h1>
         </motion.div>
+
+        <nav className="navbar-page-links" aria-label="Main navigation">
+          <Link to="/" className={pathname === '/' ? 'active' : ''} aria-current={pathname === '/' ? 'page' : undefined}>Home</Link>
+          <Link to="/contact" className={pathname === '/contact' ? 'active' : ''} aria-current={pathname === '/contact' ? 'page' : undefined}>Contact</Link>
+        </nav>
 
         <motion.div 
           className="navbar-icons"
@@ -95,8 +120,6 @@ const Navbar = () => {
           >
             <FiInstagram size={24} />
           </a>
-          {profile && <Link to="/profile" className="navbar-icon profile-nav-link" aria-label="My profile" title="My Profile"><FiUser size={22} /><span>Profile</span></Link>}
-          
           <button 
             className="navbar-icon cart-icon"
             onClick={() => setIsCartOpen(true)}
@@ -116,6 +139,49 @@ const Navbar = () => {
               )}
             </AnimatePresence>
           </button>
+          {profile && <div
+            className="profile-menu-area"
+            onMouseEnter={() => setIsProfileOpen(true)}
+            onMouseLeave={() => setIsProfileOpen(false)}
+            onKeyDown={(event) => event.key === 'Escape' && (setIsProfileOpen(false), setIsLogoutModalOpen(false))}
+          >
+            <button
+              type="button"
+              className="navbar-icon profile-nav-link"
+              aria-label="My profile"
+              aria-haspopup="true"
+              aria-expanded={isProfileOpen}
+              onClick={() => setIsProfileOpen((open) => !open)}
+            >
+              <FiUser size={22} />
+            </button>
+            <AnimatePresence>
+              {isProfileOpen && <motion.div
+                className="profile-dropdown"
+                initial={{ opacity: 0, y: -7 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -7 }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
+              >
+                <Link to="/profile" state={{ accountTab: 'profile' }} className="profile-dropdown-user" onClick={() => setIsProfileOpen(false)}>
+                  <strong>Hello, {profile.fullName || 'there'}</strong>
+                  {profile.mobile && <span>{profile.mobile}</span>}
+                </Link>
+                <div className="profile-dropdown-divider" />
+                <nav className="profile-dropdown-links" aria-label="Account menu">
+                  <Link to="/profile" state={{ accountTab: 'orders' }} onClick={() => setIsProfileOpen(false)}>Orders</Link>
+                  <Link to="/profile" state={{ accountTab: 'wishlist' }} onClick={() => setIsProfileOpen(false)}>Wishlist</Link>
+                  <Link to="/profile" state={{ accountTab: 'addresses' }} onClick={() => setIsProfileOpen(false)}>Saved Addresses</Link>
+                  <Link to="/account-settings" onClick={() => setIsProfileOpen(false)}>Account Settings</Link>
+                </nav>
+                <div className="profile-dropdown-divider" />
+                <nav className="profile-dropdown-links" aria-label="Profile actions">
+                  <Link to="/profile" state={{ accountTab: 'profile' }} onClick={() => setIsProfileOpen(false)}>Edit Profile</Link>
+                  <button type="button" onClick={() => { setIsProfileOpen(false); setLogoutConfirmed(false); setIsLogoutModalOpen(true) }}>Logout</button>
+                </nav>
+              </motion.div>}
+            </AnimatePresence>
+          </div>}
         </motion.div>
       </div>
       <AnimatePresence>
@@ -127,17 +193,37 @@ const Navbar = () => {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.label}
-              </a>
+            {navLinks.map((link) => link.to ? (
+              <Link key={link.to} to={link.to} className={pathname === link.to ? 'active' : ''} aria-current={pathname === link.to ? 'page' : undefined} onClick={() => setIsMobileMenuOpen(false)}>{link.label}</Link>
+            ) : (
+              <a key={link.href} href={pathname === '/' ? link.href : `/${link.href}`} onClick={() => setIsMobileMenuOpen(false)}>{link.label}</a>
             ))}
           </motion.div>
         )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {isLogoutModalOpen && <motion.div
+          className="profile-logout-backdrop"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          onMouseDown={(event) => event.target === event.currentTarget && setIsLogoutModalOpen(false)}
+        >
+          <motion.section
+            className="profile-logout-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-logout-title"
+            initial={{ opacity: 0, y: 8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
+          >
+            <h2 id="profile-logout-title">{logoutConfirmed ? 'You are signed out of this demo.' : 'Are you sure you want to log out?'}</h2>
+            <div className="profile-logout-actions">
+              {logoutConfirmed
+                ? <button type="button" className="profile-logout-primary" onClick={() => setIsLogoutModalOpen(false)}>Close</button>
+                : <><button type="button" onClick={() => setIsLogoutModalOpen(false)}>Cancel</button><button type="button" className="profile-logout-primary" onClick={() => { logout(); setIsProfileOpen(false); setIsLogoutModalOpen(false) }}>Logout</button></>}
+            </div>
+          </motion.section>
+        </motion.div>}
       </AnimatePresence>
     </motion.nav>
   )

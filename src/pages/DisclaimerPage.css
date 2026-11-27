@@ -1,0 +1,26 @@
+.disclaimer-page { min-height: 100vh; background: #fbf8f7; }
+.disclaimer-main { padding: 38px 20px 86px; }
+.disclaimer-container { width: min(900px, 100%); margin: 0 auto; }
+.disclaimer-back { display: inline-flex; align-items: center; gap: 8px; color: #8d1b2c; font-size: 12px; font-weight: 600; transition: gap .2s ease; }
+.disclaimer-back:hover { gap: 12px; }
+.disclaimer-header { display: flex; flex-direction: column; align-items: center; margin: 24px 0 34px; padding: 39px 24px 35px; border: 1px solid #f0e4e3; border-radius: 16px; background: radial-gradient(ellipse at top, #fff 5%, #fbf0ef 100%); text-align: center; }
+.disclaimer-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 13px; border: 1px solid #efd9da; border-radius: 50%; background: #fff; color: #901d2f; font-size: 21px; }
+.disclaimer-eyebrow { color: #a16d4d; font-size: 9px; font-weight: 700; letter-spacing: .2em; }
+.disclaimer-header h1 { margin: 3px 0 2px; color: #32151a; font-size: clamp(38px, 6vw, 52px); line-height: 1.15; }
+.disclaimer-header p { max-width: 560px; color: #76676a; font-size: 13px; }
+.disclaimer-content { padding: clamp(24px, 5vw, 54px); border: 1px solid #efe6e4; border-radius: 14px; background: #fff; box-shadow: 0 14px 40px rgba(64, 25, 29, .045); }
+.disclaimer-content section { padding: 22px 0; border-bottom: 1px solid #f1e9e8; }
+.disclaimer-content section:first-child { padding-top: 0; }
+.disclaimer-content section:last-child { padding-bottom: 0; border-bottom: 0; }
+.disclaimer-content h2 { margin-bottom: 9px; color: #701729; font-size: 23px; line-height: 1.2; }
+.disclaimer-content p { color: #5e5052; font-size: 13px; line-height: 1.9; }
+.disclaimer-contact { margin-top: 6px; padding: 20px 22px !important; border: 1px solid #f0e1e2 !important; border-radius: 10px; background: #fdf7f7; }
+.disclaimer-contact a { color: #8e1d2d; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 600px) {
+  .disclaimer-main { padding: 25px 14px 58px; }
+  .disclaimer-header { margin: 20px 0; padding: 30px 18px 27px; }
+  .disclaimer-content { padding: 22px 18px; }
+  .disclaimer-content section { padding: 18px 0; }
+  .disclaimer-content h2 { font-size: 21px; }
+  .disclaimer-content p { font-size: 12px; }
+}

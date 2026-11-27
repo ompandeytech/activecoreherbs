@@ -1,0 +1,28 @@
+.terms-page { min-height: 100vh; background: #fbf8f7; }
+.terms-main { padding: 38px 20px 86px; }
+.terms-container { width: min(900px, 100%); margin: 0 auto; }
+.terms-back { display: inline-flex; align-items: center; gap: 8px; color: #8d1b2c; font-size: 12px; font-weight: 600; transition: gap .2s ease; }
+.terms-back:hover { gap: 12px; }
+.terms-header { display: flex; flex-direction: column; align-items: center; margin: 24px 0 34px; padding: 39px 24px 35px; border: 1px solid #f0e4e3; border-radius: 16px; background: radial-gradient(ellipse at top, #fff 5%, #fbf0ef 100%); text-align: center; }
+.terms-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 13px; border: 1px solid #efd9da; border-radius: 50%; background: #fff; color: #901d2f; font-size: 21px; }
+.terms-eyebrow { color: #a16d4d; font-size: 9px; font-weight: 700; letter-spacing: .2em; }
+.terms-header h1 { margin: 3px 0 2px; color: #32151a; font-size: clamp(38px, 6vw, 52px); line-height: 1.15; }
+.terms-header p { color: #927f81; font-size: 11px; }
+.terms-content { padding: clamp(24px, 5vw, 54px); border: 1px solid #efe6e4; border-radius: 14px; background: #fff; box-shadow: 0 14px 40px rgba(64, 25, 29, .045); }
+.terms-content > p { margin-bottom: 15px; color: #5e5052; font-size: 13px; line-height: 1.9; }
+.terms-content > p.terms-introduction:last-of-type { margin-bottom: 27px; }
+.terms-content section { padding: 20px 0; border-top: 1px solid #f1e9e8; }
+.terms-content h2 { display: flex; gap: 9px; margin-bottom: 8px; color: #701729; font-size: 22px; line-height: 1.3; }
+.terms-content h2 span { flex: 0 0 auto; color: #a16d4d; font-family: Montserrat, sans-serif; font-size: 12px; line-height: 2.3; }
+.terms-content section p { color: #5e5052; font-size: 13px; line-height: 1.9; }
+.terms-content a { color: #8e1d2d; text-decoration: underline; text-underline-offset: 2px; }
+.terms-contact { margin-top: 8px; padding: 21px 22px !important; border: 1px solid #f0e1e2 !important; border-radius: 10px; background: #fdf7f7; }
+.terms-contact p + p { margin-top: 5px; }
+@media (max-width: 600px) {
+  .terms-main { padding: 25px 14px 58px; }
+  .terms-header { margin: 20px 0; padding: 30px 18px 27px; }
+  .terms-content { padding: 22px 18px; }
+  .terms-content section { padding: 17px 0; }
+  .terms-content h2 { font-size: 20px; }
+  .terms-content > p,.terms-content section p { font-size: 12px; }
+}

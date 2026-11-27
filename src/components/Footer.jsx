@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { FiInstagram, FiMail } from 'react-icons/fi'
+import { FiInstagram, FiMail, FiPhone } from 'react-icons/fi'
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
 const Footer = () => {
@@ -39,11 +40,11 @@ const Footer = () => {
           >
             <h3>Quick Links</h3>
             <ul>
-              <li><a href="#products">Products</a></li>
-              <li><a href="#why-choose-us">Why Choose Us</a></li>
-              <li><a href="#testimonials">Testimonials</a></li>
-              <li><a href="#gallery">Gallery</a></li>
-              <li><a href="#faq">FAQ</a></li>
+              <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link to="/disclaimer">Disclaimer</Link></li>
+              <li><Link to="/terms-and-conditions">Terms &amp; Conditions</Link></li>
+              <li><Link to="/cancellation-refund-policy">Cancellation &amp; Refund Policy</Link></li>
+              <li><Link to="/shipping-policy">Shipping Policy</Link></li>
             </ul>
           </motion.div>
 
@@ -60,6 +61,10 @@ const Footer = () => {
                 <FiMail size={18} />
                 <span>care@activecoreherbs.com</span>
               </li>
+              <li>
+                <FiPhone size={18} />
+                <span>Phone: <a href="tel:+916269463325">+91 62694 63325</a></span>
+              </li>
             </ul>
           </motion.div>
         </div>
@@ -71,8 +76,7 @@ const Footer = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          <p>&copy; 2024 Active Core Herbs. All rights reserved.</p>
-          <p>Made with ❤️ for your wellness journey</p>
+          <p>&copy; 2026 Active Core Herbs. All rights reserved.</p>
         </motion.div>
       </div>
     </footer>
