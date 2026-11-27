@@ -1158,15 +1158,66 @@
 
 /* Why You'll Love It Section */
 .why-love-section {
-  background: #FFFFFF;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
   padding: 4rem 2rem;
   text-align: center;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
+.why-love-section::before,
+.why-love-section::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 calc(50% - 50vw);
+  width: 100vw;
+  height: 100%;
+  content: '';
+  pointer-events: none;
+}
+
+.why-love-section::before {
+  background-color: #fffefa;
+  background:
+    radial-gradient(ellipse 46% 90% at 50% 18%, rgba(228, 199, 133, .25), transparent 78%),
+    radial-gradient(ellipse 32% 120% at 0% 56%, rgba(242, 224, 181, .42), transparent 79%),
+    radial-gradient(ellipse 34% 118% at 100% 40%, rgba(239, 218, 169, .38), transparent 80%),
+    radial-gradient(ellipse 90px 190px at 5% 38%, transparent 72%, rgba(176, 144, 82, .075) 73%, transparent 74%),
+    radial-gradient(ellipse 54px 146px at 10% 68%, transparent 72%, rgba(176, 144, 82, .055) 73%, transparent 75%),
+    radial-gradient(ellipse 105px 220px at 95% 33%, transparent 72%, rgba(176, 144, 82, .07) 73%, transparent 74%),
+    radial-gradient(ellipse 60px 158px at 90% 70%, transparent 72%, rgba(176, 144, 82, .05) 73%, transparent 75%),
+    linear-gradient(118deg, #fffefa 0%, #fff 48%, #fdfaf2 100%);
+}
+
+.why-love-section::after {
+  opacity: .8;
+  background:
+    linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, .1) 32%, rgba(255, 238, 191, .36) 43%, rgba(255, 255, 255, .22) 49%, transparent 61%),
+    linear-gradient(72deg, transparent 30%, rgba(221, 190, 121, .13) 42%, rgba(255, 250, 232, .2) 49%, transparent 62%),
+    radial-gradient(ellipse 22% 72% at 20% 50%, rgba(246, 226, 176, .2), transparent 76%);
+  background-size: 220% 100%, 190% 100%, 160% 140%;
+  background-position: 100% 0, 0% 50%, 100% 50%;
+  animation: whyLoveSunlitShimmer 10.5s ease-in-out infinite;
+  will-change: background-position;
+}
+
 .why-love-content {
+  position: relative;
+  z-index: 1;
   max-width: 900px;
   margin: 0 auto;
+}
+
+@keyframes whyLoveSunlitShimmer {
+  0%, 100% { background-position: 100% 0, 0% 50%, 100% 50%; }
+  50% { background-position: 0% 0, 100% 50%, 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-love-section::after {
+    animation: none;
+  }
 }
 
 .why-love-heading {
