@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowLeft, FiShoppingCart, FiChevronDown, FiCheck, FiStar, FiTruck, FiShield, FiCreditCard, FiMail, FiPhone, FiUser, FiTrendingUp, FiHeart, FiDroplet, FiActivity, FiAward, FiChevronLeft, FiChevronRight, FiSearch, FiClock, FiWind } from 'react-icons/fi';
 import { FaCartShopping, FaBagShopping, FaLeaf, FaLock, FaTruck, FaLeaf as FaLeaf6, FaBolt, FaHandFist, FaPersonRunning, FaShieldHalved, FaArrowRight, FaSpoon, FaMars } from 'react-icons/fa6';
 import { getDiscountPercentage, products } from '../data/products';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 import AnnouncementBar from '../components/AnnouncementBar';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -30,6 +31,8 @@ const whyLovePhrases = ['Pure & Safe', 'For Your Daily Wellness'];
 const ProductDetailsPage = ({ useDefaultProduct = false }) => {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { t } = useLanguage();
   const { addToCart, setIsCheckoutOpen } = useCart();
   
   // If useDefaultProduct is true (landing page), use black-edition by default
@@ -76,8 +79,8 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
   if (!product) {
     return (
       <div className="product-not-found">
-        <h1>Product Not Found</h1>
-        <Link to="/">Back to Home</Link>
+        <h1>{t('Product Not Found')}</h1>
+        <Link to="/">{t('Back to Home')}</Link>
       </div>
     );
   }
@@ -152,6 +155,13 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
       });
     };
   }, []);
+
+  useEffect(() => {
+    if (!location.hash) return
+    const targetId = decodeURIComponent(location.hash.slice(1))
+    const timer = window.setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+    return () => window.clearTimeout(timer)
+  }, [location.hash, productSlug])
 
   useEffect(() => {
     setCurrentImageIndex(0);
@@ -263,12 +273,17 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
   ];
 
   const faqData = [
-    { question: "How long does it take to see results?", answer: "Most customers start noticing positive changes within 2-3 weeks of consistent daily use." },
-    { question: "Are there any side effects?", answer: "Our products are made with 100% natural ingredients and are generally well-tolerated. If you have specific medical conditions, please consult your physician." },
-    { question: "Is this product suitable for vegetarians?", answer: "Yes! All our products are 100% vegetarian and vegan-friendly." },
-    { question: "What is the shelf life?", answer: "Each product has a shelf life of 24 months from the date of manufacture." },
-    { question: "Do you offer a money-back guarantee?", answer: "Yes, we offer a 30-day satisfaction guarantee. If you're not happy, contact us for a full refund." }
+    { question: "How long does it take to see results? / परिणाम दिखने में कितना समय लगता है?", answer: "Most customers start noticing positive changes within 2-3 weeks of consistent daily use. / नियमित रूप से रोज़ाना सेवन करने पर अधिकांश ग्राहकों को 2–3 सप्ताह में सकारात्मक बदलाव दिखने लगते हैं।" },
+    { question: "Are there any side effects? / क्या इसके कोई दुष्प्रभाव हैं?", answer: "Our products are made with 100% natural ingredients and are generally well-tolerated. If you have specific medical conditions, please consult your physician. / हमारे उत्पाद 100% प्राकृतिक सामग्री से बने हैं और सामान्यतः आसानी से सहन किए जाते हैं। यदि आपको कोई विशेष स्वास्थ्य समस्या है, तो कृपया अपने चिकित्सक से सलाह लें।" },
+    { question: "Is this product suitable for vegetarians? / क्या यह उत्पाद शाकाहारियों के लिए उपयुक्त है?", answer: "Yes! All our products are 100% vegetarian and vegan-friendly. / हाँ! हमारे सभी उत्पाद 100% शाकाहारी हैं और वीगन आहार के अनुकूल हैं।" },
+    { question: "What is the shelf life? / उत्पाद की शेल्फ लाइफ़ कितनी है?", answer: "Each product has a shelf life of 24 months from the date of manufacture. / हर उत्पाद की निर्माण तिथि से 24 महीने की शेल्फ लाइफ़ होती है।" },
+    { question: "Do you offer a money-back guarantee? / क्या आप पैसे वापस करने की गारंटी देते हैं?", answer: "Yes, we offer a 30-day satisfaction guarantee. If you're not happy, contact us for a full refund. / हाँ, हम 30 दिनों की संतुष्टि गारंटी देते हैं। यदि आप संतुष्ट नहीं हैं, तो पूरी धनवापसी के लिए हमसे संपर्क करें।" }
   ];
+
+  const tabLabels = {
+    description: 'Description', benefits: 'Benefits', ingredients: 'Ingredients',
+    comparison: 'Comparison', reviews: 'Reviews', faq: 'FAQ',
+  };
 
   return (
     <div className={`product-details-page ${useDefaultProduct ? 'landing-page' : ''}`}>
@@ -281,8 +296,8 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
         {/* Back button - only show on product detail page, not landing page */}
         {!useDefaultProduct && (
           <div className="product-details-breadcrumb">
-            <button onClick={handleBack} className="back-button">
-              <FiArrowLeft /> Back
+              <button onClick={handleBack} className="back-button">
+              <FiArrowLeft /> {t('Back')}
             </button>
           </div>
         )}
@@ -367,9 +382,9 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
           <div className="product-details-info">
             <div className="product-details-title-row">
               <h1 className="product-details-name">Active Core Herbs</h1>
-              <div className="premium-badge">Premium Formula</div>
+              <div className="premium-badge">{t('Premium Formula')}</div>
             </div>
-            <p className="product-details-subtitle">Stamina | Energy | Vitality</p>
+            <p className="product-details-subtitle">{t('Stamina | Energy | Vitality')}</p>
 
             <div className="product-details-rating">
               <div className="product-details-star-rating">
@@ -380,9 +395,9 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                 ))}
               </div>
               <span className="product-details-rating-value">
-                {product.rating} ({product.reviews} reviews)
+                {product.rating} ({product.reviews} {t('reviews')})
               </span>
-              <span className="customer-count">5,000+ customers</span>
+              <span className="customer-count">{t('5,000+ customers')}</span>
             </div>
 
             <div className="product-details-price-section">
@@ -399,16 +414,16 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
 
             <div className="product-details-stock">
               {product.stock > 10 ? (
-                <span className="in-stock">✓ In Stock</span>
+                <span className="in-stock">✓ {t('In Stock')}</span>
               ) : (
                 <span className="low-stock">
-                  ⚠️ Limited Stock: {product.stock} left
+                  ⚠️ {t('Limited Stock')}: {product.stock} {t('left')}
                 </span>
               )}
             </div>
 
             <p className="product-details-short-desc">
-              {product.shortDescription}
+              {t(product.shortDescription)}
             </p>
 
             <div className="product-details-actions">
@@ -434,14 +449,14 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                   onClick={handleBuyNow}
                 >
                   <FaBagShopping />
-                  Buy Now
+                  {t('Buy Now')}
                 </button>
                 <button
                   className="product-details-action-btn product-details-add-to-cart"
                   onClick={handleAddToCart}
                 >
                   <FaCartShopping />
-                  Add to Cart
+                  {t('Add to Cart')}
                 </button>
               </div>
             </div>
@@ -450,15 +465,15 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
             <div className="product-details-delivery">
               <div className="delivery-item">
                 <FaLeaf6 className="delivery-icon" />
-                <span className="delivery-text">100% Herbal & Natural</span>
+                <span className="delivery-text">{t('100% Herbal & Natural')}</span>
               </div>
               <div className="delivery-item">
                 <FaLock className="delivery-icon" />
-                <span className="delivery-text">Secure Payment</span>
+                <span className="delivery-text">{t('Secure Payment')}</span>
               </div>
               <div className="delivery-item">
                 <FaTruck className="delivery-icon" />
-                <span className="delivery-text">Free Shipping Across India</span>
+                <span className="delivery-text">{t('Free Shipping Across India')}</span>
               </div>
             </div>
           </div>
@@ -475,7 +490,7 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                 className={`tab-button ${activeTab === tab ? 'active' : ''}`}
                 onClick={() => scrollToSection(tab)}
               >
-                {tab === 'comparison' ? 'Comparison' : tab.charAt(0).toUpperCase() + tab.slice(1)}
+                {t(tabLabels[tab])}
               </button>
             ))}
           </nav>
@@ -497,18 +512,18 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
               onViewportEnter={() => !prefersReducedMotion && setHerbBlendEntered(true)}
             >
               <div className="description-left">
-                <motion.h2 className="premium-heading" {...herbBlendReveal(0, 22, true)}>The Essence of Wellness</motion.h2>
-                <motion.p className="premium-description" {...herbBlendReveal(0.16)}>A premium herbal blend featuring 15 carefully selected herbs.</motion.p>
-                <motion.p className="premium-description" {...herbBlendReveal(0.28)}>Discover a thoughtfully formulated blend designed to complement your daily wellness routine.</motion.p>
+                <motion.h2 className="premium-heading" {...herbBlendReveal(0, 22, true)}>{t('The Essence of Wellness')}</motion.h2>
+                <motion.p className="premium-description" {...herbBlendReveal(0.16)}>{t('A premium herbal blend featuring 15 carefully selected herbs.')}</motion.p>
+                <motion.p className="premium-description" {...herbBlendReveal(0.28)}>{t('Discover a thoughtfully formulated blend designed to complement your daily wellness routine.')}</motion.p>
                 <motion.div className="description-highlights" {...herbBlendReveal(0.38, 14)}>
-                  <motion.span className="highlight-badge premium-formula-badge" {...herbBlendReveal(0.06, 12)}>Premium Herbal Formula</motion.span>
-                  <motion.span className={`highlight-badge ${herbBlendEntered && !prefersReducedMotion ? 'herbs-blend-float' : ''}`} {...herbBlendReveal(0.16, 12)}>15 Herbs Blend</motion.span>
+                  <motion.span className="highlight-badge premium-formula-badge" {...herbBlendReveal(0.06, 12)}>{t('Premium Herbal Formula')}</motion.span>
+                  <motion.span className={`highlight-badge ${herbBlendEntered && !prefersReducedMotion ? 'herbs-blend-float' : ''}`} {...herbBlendReveal(0.16, 12)}>{t('15 Herbs Blend')}</motion.span>
                 </motion.div>
               </div>
               <div className="description-right">
                 <motion.img
                   src={img7}
-                  alt="Premium Herbal Formula"
+                  alt={t('Premium Herbal Formula')}
                   className="description-image"
                   {...herbBlendReveal(0.24, 8)}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 8, scale: 0.94 }}
@@ -524,11 +539,11 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
             <div className="why-love-content">
               <h2 className="why-love-heading">
                 <span className="why-love-line"></span>
-                Why You'll Love It
+                {t("Why You'll Love It")}
                 <span className="why-love-line"></span>
               </h2>
               <h3 className="why-love-headline">
-                <span className="why-love-highlight">100% Natural.</span>
+                <span className="why-love-highlight">{t('100% Natural.')}</span>
                 <span className="why-love-phrase-slot">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
@@ -539,20 +554,20 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                       exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
                       transition={{ duration: prefersReducedMotion ? 0 : 0.48, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      {whyLovePhrases[whyLovePhraseIndex]}
+                      {t(whyLovePhrases[whyLovePhraseIndex])}
                     </motion.span>
                   </AnimatePresence>
                 </span>
               </h3>
               <p className="why-love-description">
-                Active Core Herbs is a premium herbal blend made with <strong className="why-love-bold-highlight">15 carefully selected herbs</strong> to support your energy, stamina, and overall vitality. It's <strong className="why-love-bold-highlight">100% natural, free from harmful chemicals</strong>, <strong className="why-love-bold-highlight">lab tested for quality</strong>, and proudly <strong className="why-love-bold-highlight">made in India</strong> — a trusted addition to your daily wellness routine.
+                {t('Active Core Herbs is a premium herbal blend made with ')}<strong className="why-love-bold-highlight">{t('15 carefully selected herbs')}</strong>{t(' to support your energy, stamina, and overall vitality. It\'s ')}<strong className="why-love-bold-highlight">{t('100% natural, free from harmful chemicals')}</strong>{t(', ')}<strong className="why-love-bold-highlight">{t('lab tested for quality')}</strong>{t(', and proudly ')}<strong className="why-love-bold-highlight">{t('made in India')}</strong>{t(' — a trusted addition to your daily wellness routine.')}
               </p>
               <button
                 className="why-love-buy-btn"
                 onClick={handleBuyNow}
               >
                 <FaBagShopping className="why-love-buy-icon" />
-                BUY NOW
+                {t('Buy Now')}
                 <FaArrowRight />
               </button>
             </div>
@@ -566,19 +581,19 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
           >
             <div className="benefits-header-container">
               <h2 className="benefits-heading">
-                <span className="benefits-heading-maroon">Key</span>
-                <span className="benefits-heading-black"> Benefits</span>
+                <span className="benefits-heading-maroon">{t('Key')}</span>
+                <span className="benefits-heading-black">{t(' Benefits')}</span>
               </h2>
               <div className="benefits-heading-decorator">
                 <span className="decorator-line"></span>
                 <span className="decorator-line"></span>
               </div>
-              <p className="benefits-subtitle">Discover the natural benefits of our 15-herb blend.</p>
+              <p className="benefits-subtitle">{t('Discover the natural benefits of our 15-herb blend.')}</p>
             </div>
             <div className="benefits-two-column">
               {/* Left side - Infographic image */}
               <div className="benefits-image-side">
-                <img src={img6} alt="Key Benefits Infographic" className="benefits-infographic-img" />
+                <img src={img6} alt={t('Key Benefits Infographic')} className="benefits-infographic-img" />
               </div>
 
               {/* Right side - Benefits grid */}
@@ -590,8 +605,8 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                         {benefit.icon}
                       </div>
                       <div className="benefit-text-wrapper">
-                        <h3 className="benefit-title">{benefit.title}</h3>
-                        <p className="benefit-description">{benefit.description}</p>
+                        <h3 className="benefit-title">{t(benefit.title)}</h3>
+                        <p className="benefit-description">{t(benefit.description)}</p>
                       </div>
                     </div>
                   ))}
@@ -606,7 +621,7 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
             id="ingredients"
             ref={(el) => (sectionRefs.current.ingredients = el)}
           >
-            <h2 className="premium-heading centered">Powerful Ingredients</h2>
+            <h2 className="premium-heading centered">{t('Powerful Ingredients')}</h2>
             <div className="ingredients-grid">
               {ingredients.map((ingredient, index) => (
                 <motion.div
@@ -618,7 +633,7 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                     <img
                       className="ingredient-image"
                       src={ingredient.image}
-                      alt={ingredient.name}
+                      alt={t(ingredient.name)}
                       loading="lazy"
                       onError={(event) => {
                         event.currentTarget.onerror = null
@@ -626,9 +641,9 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                       }}
                     />
                   </div>
-                  <h3 className="ingredient-name">{ingredient.name}</h3>
+                  <h3 className="ingredient-name">{t(ingredient.name)}</h3>
                   <p className="ingredient-botanical">{ingredient.botanical}</p>
-                  <p className="ingredient-desc">{ingredient.desc}</p>
+                  <p className="ingredient-desc">{t(ingredient.desc)}</p>
                 </motion.div>
               ))}
             </div>
@@ -640,59 +655,59 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
             id="comparison"
             ref={(el) => (sectionRefs.current.comparison = el)}
           >
-            <h2 className="premium-heading centered">Product Comparison</h2>
+            <h2 className="premium-heading centered">{t('Product Comparison')}</h2>
             <div className="comparison-table-wrapper">
               <table className="comparison-table">
                 <thead>
                   <tr>
-                    <th className="comparison-header">Feature</th>
+                    <th className="comparison-header">{t('Feature')}</th>
                     <th className="comparison-header active-core">Active Core Herbs</th>
-                    <th className="comparison-header standard">Standard Herbal Powder</th>
+                    <th className="comparison-header standard">{t('Standard Herbal Powder')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="comparison-feature">Number of Herbs</td>
+                    <td className="comparison-feature">{t('Number of Herbs')}</td>
                     <td className="comparison-value active-core">
-                      <strong>15 herbs</strong>
-                      <span className="comparison-detail">Carefully selected blend</span>
+                      <strong>{t('15 herbs')}</strong>
+                      <span className="comparison-detail">{t('Carefully selected blend')}</span>
                     </td>
                     <td className="comparison-value standard">
-                      General blend
-                      <span className="comparison-detail">Ingredient details may vary</span>
+                      {t('General blend')}
+                      <span className="comparison-detail">{t('Ingredient details may vary')}</span>
                     </td>
                   </tr>
                   <tr>
-                    <td className="comparison-feature">Formulation</td>
+                    <td className="comparison-feature">{t('Formulation')}</td>
                     <td className="comparison-value active-core">
-                      <strong>Herbal blend</strong>
-                      <span className="comparison-detail">Precision crafted formula</span>
+                      <strong>{t('Herbal blend')}</strong>
+                      <span className="comparison-detail">{t('Precision crafted formula')}</span>
                     </td>
                     <td className="comparison-value standard">
-                      Whole-herb powder
-                      <span className="comparison-detail">Basic preparation</span>
+                      {t('Whole-herb powder')}
+                      <span className="comparison-detail">{t('Basic preparation')}</span>
                     </td>
                   </tr>
                   <tr>
-                    <td className="comparison-feature">Daily Wellness Support</td>
+                    <td className="comparison-feature">{t('Daily Wellness Support')}</td>
                     <td className="comparison-value active-core">
-                      <strong>Designed for regular use</strong>
-                      <span className="comparison-detail">As directed</span>
+                      <strong>{t('Designed for regular use')}</strong>
+                      <span className="comparison-detail">{t('As directed')}</span>
                     </td>
                     <td className="comparison-value standard">
-                      Varies
-                      <span className="comparison-detail">Formulation and usage vary</span>
+                      {t('Varies')}
+                      <span className="comparison-detail">{t('Formulation and usage vary')}</span>
                     </td>
                   </tr>
                   <tr>
-                    <td className="comparison-feature">Sourcing & Quality</td>
+                    <td className="comparison-feature">{t('Sourcing & Quality')}</td>
                     <td className="comparison-value active-core">
-                      <strong>Verified sourcing</strong>
-                      <span className="comparison-detail">Quality information available</span>
+                      <strong>{t('Verified sourcing')}</strong>
+                      <span className="comparison-detail">{t('Quality information available')}</span>
                     </td>
                     <td className="comparison-value standard">
-                      Varies
-                      <span className="comparison-detail">Sourcing and transparency vary by product</span>
+                      {t('Varies')}
+                      <span className="comparison-detail">{t('Sourcing and transparency vary by product')}</span>
                     </td>
                   </tr>
                 </tbody>
@@ -740,7 +755,7 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
           {/* Related Products - Large Horizontal Cards - only show on product detail page */}
           {!useDefaultProduct && relatedProducts.length > 0 && (
             <section className="premium-section" id="related">
-              <h2 className="premium-heading centered">You May Also Like</h2>
+              <h2 className="premium-heading centered">{t('You May Also Like')}</h2>
               <div className="related-products">
                 {relatedProducts.map((relatedProduct) => (
                   <Link key={relatedProduct.id} to={`/product/${relatedProduct.slug}`} className="related-product-card-large">
@@ -749,7 +764,7 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
                     </div>
                     <div className="related-product-info-large">
                       <h3 className="related-product-name-large">{relatedProduct.name}</h3>
-                      <p className="related-product-short-desc">{relatedProduct.shortDescription}</p>
+                      <p className="related-product-short-desc">{t(relatedProduct.shortDescription)}</p>
                       <div className="related-product-price-large">
                         <span className="offer-price">₹{relatedProduct.price.toLocaleString('en-IN')}</span>
                         <span className="mrp">₹{relatedProduct.originalPrice.toLocaleString('en-IN')}</span>
@@ -765,10 +780,10 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
           {/* CTA Banner */}
           <section className="cta-banner">
             <div className="cta-content">
-              <h2 className="cta-heading">Ready to Experience Natural Wellness?</h2>
+              <h2 className="cta-heading">{t('Ready to Experience Natural Wellness?')}</h2>
               <div className="cta-buttons">
-                <button className="cta-btn primary" onClick={handleBuyNow}>Buy Now</button>
-                <a href="mailto:contact@activecoreherbs.com" className="cta-btn secondary">Contact Us</a>
+                <button className="cta-btn primary" onClick={handleBuyNow}>{t('Buy Now')}</button>
+                <a href="mailto:contact@activecoreherbs.com" className="cta-btn secondary">{t('Contact Us')}</a>
               </div>
             </div>
           </section>

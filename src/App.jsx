@@ -14,10 +14,11 @@ import CancellationRefundPolicyPage from './pages/CancellationRefundPolicyPage';
 import ShippingPolicyPage from './pages/ShippingPolicyPage';
 import ContactPage from './pages/ContactPage';
 import { ProfileProvider } from './context/ProfileContext';
+import { LanguageProvider } from './context/LanguageContext';
 
 function App() {
   return (
-    <ProfileProvider>
+    <LanguageProvider><ProfileProvider>
     <CartProvider>
       <FloatingSocialWidget />
       <RegistrationPopup />
@@ -36,7 +37,7 @@ function App() {
         <Route path="/profile" element={<ProfilePage />} />
       </Routes>
     </CartProvider>
-    </ProfileProvider>
+    </ProfileProvider></LanguageProvider>
   );
 }
 

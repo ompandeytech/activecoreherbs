@@ -411,6 +411,13 @@
   box-shadow: 0 6px 20px rgba(139, 46, 56, 0.3);
 }
 
+.product-details-buy-now { animation: buy-now-pulse 2.1s ease-in-out infinite; }
+@keyframes buy-now-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 5px 14px rgba(105, 20, 38, .2); }
+  50% { transform: scale(1.035); box-shadow: 0 9px 24px rgba(105, 20, 38, .34); }
+}
+@media (prefers-reduced-motion: reduce) { .product-details-buy-now { animation: none; } }
+
 .product-details-buy-now:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(139, 46, 56, 0.4);

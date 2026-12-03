@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiShoppingCart, FiInstagram, FiMenu, FiX, FiUser } from 'react-icons/fi'
 import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useProfile } from '../context/ProfileContext'
+import { useLanguage } from '../context/LanguageContext'
 import './Navbar.css'
 
 const Navbar = () => {
@@ -14,6 +15,8 @@ const Navbar = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false)
   const [logoutConfirmed, setLogoutConfirmed] = useState(false)
+  const menuRef = useRef(null)
+  const { language, setLanguage, t } = useLanguage()
   const { cartCount, setIsCartOpen } = useCart()
   const { profile, logout } = useProfile()
   const location = useLocation()
@@ -29,13 +32,26 @@ const Navbar = () => {
 
   const navLinks = [
     { to: '/', label: 'Home' },
-    { href: '#products', label: 'Products' },
-    { href: '#why-choose-us', label: 'Why Choose Us' },
-    { href: '#testimonials', label: 'Testimonials' },
-    { href: '#gallery', label: 'Gallery' },
+    { href: '#description', label: 'Products' },
+    { href: '#benefits', label: 'Why Choose Us' },
+    { href: '#reviews', label: 'Testimonials' },
     { href: '#faq', label: 'FAQ' },
     { to: '/contact', label: 'Contact' }
   ]
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined
+    const closeOnOutside = (event) => { if (!menuRef.current?.contains(event.target)) setIsMobileMenuOpen(false) }
+    const closeOnScroll = () => setIsMobileMenuOpen(false)
+    document.addEventListener('pointerdown', closeOnOutside)
+    window.addEventListener('scroll', closeOnScroll, { passive: true })
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutside)
+      window.removeEventListener('scroll', closeOnScroll)
+    }
+  }, [isMobileMenuOpen])
+
+  useEffect(() => { setIsMobileMenuOpen(false) }, [pathname])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -82,7 +98,7 @@ const Navbar = () => {
       animate={{ y: isVisible ? 0 : -100 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
     >
-      <div className="container navbar-container">
+      <div className="container navbar-container" ref={menuRef}>
         <motion.div 
           className="navbar-logo"
           initial={{ opacity: 0, x: -20 }}
@@ -93,8 +109,8 @@ const Navbar = () => {
         </motion.div>
 
         <nav className="navbar-page-links" aria-label="Main navigation">
-          <Link to="/" className={pathname === '/' ? 'active' : ''} aria-current={pathname === '/' ? 'page' : undefined}>Home</Link>
-          <Link to="/contact" className={pathname === '/contact' ? 'active' : ''} aria-current={pathname === '/contact' ? 'page' : undefined}>Contact</Link>
+          <Link to="/" className={pathname === '/' ? 'active' : ''} aria-current={pathname === '/' ? 'page' : undefined}>{t('Home')}</Link>
+          <Link to="/contact" className={pathname === '/contact' ? 'active' : ''} aria-current={pathname === '/contact' ? 'page' : undefined}>{t('Contact')}</Link>
         </nav>
 
         <motion.div 
@@ -111,6 +127,10 @@ const Navbar = () => {
           >
             {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
           </button>
+          <div className="language-switcher" role="group" aria-label="Language">
+            <button type="button" className={language === 'en' ? 'selected' : ''} onClick={() => setLanguage('en')}>EN</button>
+            <button type="button" className={language === 'hi' ? 'selected' : ''} onClick={() => setLanguage('hi')}>हिंदी</button>
+          </div>
 
           <a 
             href="https://www.instagram.com/activecoreherbs?igsh=MWg5ZmRkNjd6bHBscQ==" 
@@ -193,10 +213,11 @@ const Navbar = () => {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
           >
+            <div className="mobile-language-switcher"><button type="button" className={language === 'en' ? 'selected' : ''} onClick={() => setLanguage('en')}>EN</button><button type="button" className={language === 'hi' ? 'selected' : ''} onClick={() => setLanguage('hi')}>हिंदी</button></div>
             {navLinks.map((link) => link.to ? (
-              <Link key={link.to} to={link.to} className={pathname === link.to ? 'active' : ''} aria-current={pathname === link.to ? 'page' : undefined} onClick={() => setIsMobileMenuOpen(false)}>{link.label}</Link>
+              <Link key={link.to} to={link.to} className={pathname === link.to ? 'active' : ''} aria-current={pathname === link.to ? 'page' : undefined} onClick={() => setIsMobileMenuOpen(false)}>{t(link.label)}</Link>
             ) : (
-              <a key={link.href} href={pathname === '/' ? link.href : `/${link.href}`} onClick={() => setIsMobileMenuOpen(false)}>{link.label}</a>
+              <Link key={link.href} to={pathname === '/' ? link.href : `/${link.href}`} onClick={() => setIsMobileMenuOpen(false)}>{t(link.label)}</Link>
             ))}
           </motion.div>
         )}

@@ -4,11 +4,11 @@ import './AnnouncementBar.css';
 
 const AnnouncementBar = () => {
   const announcements = [
-    { icon: <FaBolt />, text: 'Fuel Your Strength Naturally' },
-    { icon: <FaLeaf />, text: 'Premium Herbal Collection' },
-    { icon: <FaTruckFast />, text: 'Free Shipping Across India' },
-    { icon: <FaCircleCheck />, text: 'Quality You Can Trust' },
-    { icon: <FaShieldHalved />, text: 'Secure Shopping Experience' },
+    { icon: <FaBolt />, english: 'Fuel Your Strength Naturally', hindi: 'प्राकृतिक रूप से अपनी शक्ति बढ़ाएँ' },
+    { icon: <FaLeaf />, english: 'Premium Herbal Collection', hindi: 'प्रीमियम हर्बल संग्रह' },
+    { icon: <FaTruckFast />, english: 'Free Shipping Across India', hindi: 'पूरे भारत में निःशुल्क डिलीवरी' },
+    { icon: <FaCircleCheck />, english: 'Quality You Can Trust', hindi: 'भरोसेमंद गुणवत्ता' },
+    { icon: <FaShieldHalved />, english: 'Secure Shopping Experience', hindi: 'सुरक्षित खरीदारी का अनुभव' },
   ];
 
   // Duplicate the announcements for seamless looping
@@ -20,7 +20,9 @@ const AnnouncementBar = () => {
         {allAnnouncements.map((item, index) => (
           <div key={index} className="announcement-item">
             <span className="announcement-icon">{item.icon}</span>
-            <span className="announcement-text">{item.text}</span>
+            <span className="announcement-text">
+              <span>{item.english}</span><span className="announcement-language-separator"> / </span><span lang="hi" className="announcement-hindi">{item.hindi}</span>
+            </span>
           </div>
         ))}
       </div>

@@ -3,8 +3,11 @@ import { motion } from 'framer-motion'
 import { FiInstagram, FiMail, FiPhone } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import './Footer.css'
+import { contactNumbers, formatPhone } from '../config/contact'
+import { useLanguage } from '../context/LanguageContext'
 
 const Footer = () => {
+  const { t } = useLanguage()
   return (
     <footer className="footer">
       <div className="container">
@@ -17,10 +20,7 @@ const Footer = () => {
             transition={{ duration: 0.6 }}
           >
             <h2>Active Core Herbs</h2>
-            <p>
-              Premium herbal products crafted with care using traditional Ayurvedic wisdom and modern science. 
-              Experience the healing power of nature with our 100% organic, cruelty-free formulations.
-            </p>
+            <p>{t('Premium herbal products crafted with care using traditional Ayurvedic wisdom and modern science. Experience the healing power of nature with our 100% organic, cruelty-free formulations.')}</p>
             <div className="footer-social">
               <a href="https://www.instagram.com/activecoreherbs?igsh=MWg5ZmRkNjd6bHBscQ==" target="_blank" rel="noopener noreferrer">
                 <FiInstagram size={24} />
@@ -38,13 +38,13 @@ const Footer = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3>Quick Links</h3>
+            <h3>{t('Quick Links')}</h3>
             <ul>
-              <li><Link to="/privacy-policy">Privacy Policy</Link></li>
-              <li><Link to="/disclaimer">Disclaimer</Link></li>
-              <li><Link to="/terms-and-conditions">Terms &amp; Conditions</Link></li>
-              <li><Link to="/cancellation-refund-policy">Cancellation &amp; Refund Policy</Link></li>
-              <li><Link to="/shipping-policy">Shipping Policy</Link></li>
+              <li><Link to="/privacy-policy">{t('Privacy Policy')}</Link></li>
+              <li><Link to="/disclaimer">{t('Disclaimer')}</Link></li>
+              <li><Link to="/terms-and-conditions">{t('Terms & Conditions')}</Link></li>
+              <li><Link to="/cancellation-refund-policy">{t('Cancellation & Refund Policy')}</Link></li>
+              <li><Link to="/shipping-policy">{t('Shipping Policy')}</Link></li>
             </ul>
           </motion.div>
 
@@ -55,7 +55,7 @@ const Footer = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <h3>Contact Us</h3>
+            <h3>{t('Contact Us')}</h3>
             <ul>
               <li>
                 <FiMail size={18} />
@@ -63,7 +63,7 @@ const Footer = () => {
               </li>
               <li>
                 <FiPhone size={18} />
-                <span>Phone: <a href="tel:+916269463325">+91 62694 63325</a></span>
+                <span>{t('Customer Care')}: <a href={`tel:${contactNumbers.customerCare}`}>{formatPhone(contactNumbers.customerCare)}</a></span>
               </li>
             </ul>
           </motion.div>
@@ -76,7 +76,7 @@ const Footer = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          <p>&copy; 2026 Active Core Herbs. All rights reserved.</p>
+          <p>{t('© 2026 Active Core Herbs. All rights reserved.')}</p>
         </motion.div>
       </div>
     </footer>

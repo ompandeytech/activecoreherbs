@@ -50,6 +50,13 @@
 .announcement-text {
   color: #FFFFFF;
   text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.announcement-hindi {
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 /* Respect prefers-reduced-motion for accessibility */
