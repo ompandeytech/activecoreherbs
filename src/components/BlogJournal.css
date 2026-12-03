@@ -1,0 +1,204 @@
+.journal-section {
+  --journal-maroon: #9D202E;
+  --journal-gold: #D4AF37;
+  background: #fff;
+  padding: 86px 24px 96px;
+  margin-inline: -1.5rem;
+  scroll-margin-top: 96px;
+}
+.journal-container, .journal-detail-container { width: min(1180px, 100%); margin: 0 auto; }
+.journal-heading, .journal-related-heading { text-align: center; margin-bottom: 42px; }
+.journal-eyebrow { color: var(--journal-maroon, #9D202E); font: 600 11px/1.4 Montserrat, sans-serif; letter-spacing: .19em; }
+.journal-heading h2, .journal-related-heading h2 { color: #252022; font: 600 clamp(38px, 5vw, 56px)/1.05 'Cormorant Garamond', Georgia, serif; margin: 8px 0 6px; }
+.journal-heading > p { color: #777174; font: 400 15px/1.6 Montserrat, sans-serif; letter-spacing: .025em; }
+.journal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; align-items: stretch; }
+.journal-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: #fff; border: 1px solid #eee9e7; border-radius: 14px; box-shadow: 0 6px 24px rgba(40, 22, 22, .055); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; animation: journalReveal .55s both; animation-delay: calc(var(--journal-index, 0) * 65ms); }
+.journal-card:hover { transform: translateY(-5px); border-color: rgba(157, 32, 46, .22); box-shadow: 0 15px 34px rgba(40, 22, 22, .11); }
+.journal-card-image { display: block; position: relative; height: 225px; overflow: hidden; background: #f3efeb; }
+.journal-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+.journal-card:hover .journal-card-image img { transform: scale(1.045); }
+.journal-card-image-mark { position: absolute; left: 16px; bottom: 14px; color: #fff; background: rgba(76, 14, 22, .82); border-left: 2px solid var(--journal-gold); padding: 6px 10px; font: 500 10px/1.2 Montserrat, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.journal-card-content { display: flex; flex: 1; flex-direction: column; padding: 21px 22px 22px; }
+.journal-card-meta { display: flex; justify-content: space-between; gap: 10px; color: #898184; font: 500 10px/1.4 Montserrat, sans-serif; letter-spacing: .045em; text-transform: uppercase; }
+.journal-card-meta span, .journal-article-byline span { display: inline-flex; align-items: center; gap: 5px; }
+.journal-card-meta svg { color: var(--journal-maroon); font-size: 12px; }
+.journal-card h3 { margin: 14px 0 9px; color: #2c2527; font: 600 25px/1.14 'Cormorant Garamond', Georgia, serif; }
+.journal-card h3 a:hover { color: var(--journal-maroon); }
+.journal-card-content > p { color: #716a6c; font: 400 12px/1.75 Montserrat, sans-serif; }
+.journal-card-content > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.journal-view-link { display: inline-flex; align-items: center; align-self: flex-start; gap: 9px; margin-top: auto; padding-top: 20px; color: var(--journal-maroon); font: 600 11px/1.4 Montserrat, sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+.journal-view-link svg { transition: transform .2s ease; }
+.journal-view-link:hover svg { transform: translateX(4px); }
+.journal-carousel-tools { display: flex; justify-content: flex-end; gap: 9px; margin: -23px 0 14px; }
+.journal-carousel-tools button { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid #eadde0; border-radius: 50%; color: #9D202E; background: #fff; transition: color .2s ease, background .2s ease, border-color .2s ease, opacity .2s ease; }
+.journal-carousel-tools button:hover:not(:disabled) { color: #fff; border-color: #9D202E; background: #9D202E; }
+.journal-carousel-tools button:disabled { opacity: .38; cursor: default; }
+.journal-slider { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-behavior: smooth; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.journal-slider::-webkit-scrollbar { display: none; }
+.journal-slider-track { display: flex; align-items: stretch; gap: 20px; }
+.journal-slider-card { flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; }
+.journal-slider-card .journal-card-image { height: 190px; }
+.journal-slider-card .journal-card-content { padding: 18px 18px 20px; }
+.journal-slider-card h3 { display: -webkit-box; overflow: hidden; min-height: 3.42em; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 23px; }
+.journal-slider-card .journal-card-meta { flex-wrap: wrap; }
+.journal-all-link-wrap { display: flex; justify-content: center; margin-top: 28px; }
+.journal-all-link { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 46px; padding: 0 22px; border: 1px solid #9D202E; border-radius: 3px; color: #9D202E; font: 600 11px/1 Montserrat, sans-serif; letter-spacing: .11em; text-transform: uppercase; transition: color .22s ease, background .22s ease, box-shadow .22s ease; }
+.journal-all-link svg { transition: transform .22s ease; }
+.journal-all-link:hover { color: #fff; background: #9D202E; box-shadow: 0 7px 18px rgba(157, 32, 46, .15); }
+.journal-all-link:hover svg { transform: translateX(4px); }
+.journal-section-standalone { min-height: 65vh; padding-top: 65px; margin-inline: 0; }
+.journal-page { padding-top: 120px; background: #fff; }
+.journal-page-index { padding-top: 120px; }
+.journal-magazine-hero { position: relative; isolation: isolate; overflow: hidden; margin-bottom: 56px; padding: 42px 24px 52px; border-radius: 4px; background: #FAF9F7; text-align: center; animation: journalReveal .65s both; }
+.journal-magazine-hero::before { position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(rgba(157,32,46,.055) .7px, transparent .7px); background-size: 13px 13px; opacity: .55; content: ''; }
+.journal-magazine-hero h1 { margin: 12px 0 14px; color: #292224; font: 600 clamp(52px, 7.5vw, 88px)/.94 'Cormorant Garamond', Georgia, serif; text-wrap: balance; }
+.journal-magazine-hero p { width: min(650px, 100%); margin: 0 auto; color: #73696b; font: 400 14px/1.8 Montserrat, sans-serif; }
+.journal-hero-rule { display: block; width: 48px; height: 2px; margin: 27px auto 0; background: #D4AF37; }
+.journal-magazine-content { width: min(1180px, 100%); margin: 0 auto; }
+.journal-featured-article { display: grid; grid-template-columns: 1.12fr .88fr; min-height: 405px; margin-bottom: 74px; overflow: hidden; border: 1px solid #eee8e4; border-radius: 15px; background: #fff; box-shadow: 0 14px 38px rgba(42, 25, 27, .07); }
+.journal-featured-image { display: block; min-height: 100%; overflow: hidden; background: #f2ede8; }
+.journal-featured-image img { width: 100%; height: 100%; min-height: 405px; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.journal-featured-article:hover .journal-featured-image img { transform: scale(1.035); }
+.journal-featured-copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px 42px; }
+.journal-featured-badge { position: absolute; top: 22px; right: 22px; padding: 7px 10px; border: 1px solid rgba(212,175,55,.65); color: #7b6216; background: #fbf8ee; font: 600 9px/1 Montserrat, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+.journal-featured-copy h2 { margin: 13px 0 12px; color: #2d2527; font: 600 clamp(32px, 3.7vw, 45px)/1.02 'Cormorant Garamond', Georgia, serif; }
+.journal-featured-copy h2 a:hover { color: #9D202E; }
+.journal-featured-copy > p { margin-bottom: 22px; color: #70676a; font: 400 12px/1.8 Montserrat, sans-serif; }
+.journal-featured-copy .journal-card-meta { margin-top: auto; }
+.journal-featured-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 13px 17px; border-radius: 3px; background: #9D202E; color: #fff; font: 600 10px/1.2 Montserrat, sans-serif; letter-spacing: .09em; text-transform: uppercase; transition: background .2s ease, box-shadow .2s ease; }
+.journal-featured-link:hover { background: #791722; box-shadow: 0 6px 18px rgba(157,32,46,.18); }
+.journal-featured-link svg { transition: transform .2s ease; }
+.journal-featured-link:hover svg { transform: translateX(4px); }
+.journal-filter-area { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 0 0 22px; }
+.journal-filter-heading .journal-eyebrow { font-size: 9px; }
+.journal-filter-heading h2 { margin-top: 6px; color: #2d2527; font: 600 38px/1 'Cormorant Garamond', Georgia, serif; }
+.journal-search { position: relative; display: block; width: min(330px, 100%); }
+.journal-search input { width: 100%; height: 44px; padding: 0 42px 0 15px; border: 1px solid #e7dfe0; border-radius: 3px; outline: none; color: #33272a; background: #fff; font: 400 11px Montserrat, sans-serif; transition: border-color .2s ease, box-shadow .2s ease; }
+.journal-search input:focus { border-color: #9D202E; box-shadow: 0 0 0 3px rgba(157,32,46,.08); }
+.journal-search > span:not(.sr-only) { position: absolute; top: 50%; right: 13px; color: #9D202E; font-size: 23px; transform: translateY(-55%); pointer-events: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+.journal-category-filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 19px; border-bottom: 1px solid #eee9e7; }
+.journal-category-filters button { min-height: 34px; padding: 0 13px; border: 1px solid #e9e2df; border-radius: 30px; color: #71696a; background: #fff; font: 500 10px Montserrat, sans-serif; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.journal-category-filters button:hover, .journal-category-filters button.active { border-color: #9D202E; color: #9D202E; background: #fcf5f6; }
+.journal-results-summary { margin: 15px 0; color: #93898b; font: 500 9px Montserrat, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.journal-card-category { align-self: flex-start; min-height: 23px; margin: 15px 20px -10px; padding: 6px 9px 5px; border-left: 2px solid #D4AF37; color: #8b2934; background: #fbf7f3; font: 600 9px/1.2 Montserrat, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.journal-card h3 { display: -webkit-box; overflow: hidden; min-height: 3.42em; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.journal-empty-state { padding: 58px 20px; border: 1px solid #eee8e4; background: #FAF9F7; text-align: center; }
+.journal-empty-state h3 { color: #32272a; font: 600 30px 'Cormorant Garamond', Georgia, serif; }
+.journal-empty-state p { margin: 6px 0 18px; color: #766d6e; font: 400 12px Montserrat, sans-serif; }
+.journal-empty-state button { color: #9D202E; background: transparent; font: 600 10px Montserrat, sans-serif; text-decoration: underline; text-underline-offset: 4px; }
+.journal-load-more-wrap { display: flex; justify-content: center; margin-top: 37px; }
+.journal-load-more { display: inline-flex; align-items: center; gap: 11px; min-height: 46px; padding: 0 22px; border: 1px solid #9D202E; border-radius: 3px; color: #9D202E; background: #fff; font: 600 10px Montserrat, sans-serif; letter-spacing: .1em; text-transform: uppercase; transition: color .2s ease, background .2s ease; }
+.journal-load-more:hover { color: #fff; background: #9D202E; }
+.journal-load-more svg { transition: transform .2s ease; }
+.journal-load-more:hover svg { transform: translateX(4px); }
+.journal-detail { padding: 34px 24px 88px; }
+.journal-back-link { display: inline-flex; align-items: center; gap: 9px; color: var(--journal-maroon, #9D202E); font: 600 12px/1.5 Montserrat, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.journal-back-link:hover { color: #741722; }
+.journal-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: #93898b; font: 500 10px/1.5 Montserrat, sans-serif; }
+.journal-breadcrumbs a { color: #746b6d; }
+.journal-breadcrumbs a:hover { color: #9D202E; }
+.journal-breadcrumbs [aria-current="page"] { max-width: min(56vw, 440px); overflow: hidden; color: #9D202E; text-overflow: ellipsis; white-space: nowrap; }
+.journal-back-link { margin-top: 20px; }
+.journal-article-header { max-width: 900px; margin: 42px auto 28px; text-align: center; }
+.journal-article-header h1 { margin: 13px 0 19px; color: #282225; font: 600 clamp(42px, 6vw, 70px)/.99 'Cormorant Garamond', Georgia, serif; text-wrap: balance; }
+.journal-article-byline { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; color: #81797b; font: 500 11px/1.5 Montserrat, sans-serif; }
+.journal-article-byline svg { color: var(--journal-maroon); }
+.journal-hero-image { width: min(100%, 1040px); height: clamp(250px, 46vw, 510px); margin: 0 auto 48px; overflow: hidden; border-radius: 16px; background: #f3efeb; }
+.journal-hero-image img { width: 100%; height: 100%; object-fit: cover; }
+.journal-article-body { width: min(720px, 100%); margin: 0 auto; color: #3e383a; font: 400 16px/1.9 Montserrat, sans-serif; }
+.journal-article-body p { margin: 0 0 19px; }
+.journal-article-body h2 { margin: 34px 0 11px; color: #31272a; font: 600 34px/1.1 'Cormorant Garamond', Georgia, serif; }
+.journal-article-body h3 { margin: 25px 0 9px; color: #392d30; font: 600 25px/1.15 'Cormorant Garamond', Georgia, serif; }
+.journal-article-body ul, .journal-article-body ol { margin: -4px 0 22px; padding-left: 25px; }
+.journal-article-body li { margin: 0 0 8px; padding-left: 4px; }
+.journal-article-body li::marker { color: var(--journal-maroon, #9D202E); }
+.journal-toc { margin: 0 0 34px; padding: 23px 25px; border: 1px solid #eee8e4; border-left: 3px solid #D4AF37; background: #FAF9F7; }
+.journal-toc h2 { margin: 0 0 11px; font: 600 24px/1.2 'Cormorant Garamond', Georgia, serif; }
+.journal-toc ol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px 24px; margin: 0; padding-left: 20px; color: #9D202E; font: 400 11px/1.55 Montserrat, sans-serif; }
+.journal-toc a { color: #62595b; }
+.journal-toc a:hover { color: #9D202E; text-decoration: underline; text-underline-offset: 3px; }
+.journal-article-references { margin-top: 38px; padding-top: 15px; border-top: 1px solid #eee8e4; }
+.journal-article-references h2 { font-size: 27px; }
+.journal-article-references ul { padding-left: 20px; }
+.journal-article-references a { color: #9D202E; text-decoration: underline; text-underline-offset: 3px; }
+.journal-social-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; width: min(720px, 100%); margin: -24px auto 30px; }
+.journal-social-actions button, .journal-social-actions a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 11px; border: 1px solid #e9e2df; border-radius: 24px; color: #6e6265; background: #fff; font: 500 10px Montserrat, sans-serif; transition: border-color .2s ease, color .2s ease; }
+.journal-social-actions button:hover, .journal-social-actions a:hover { border-color: #9D202E; color: #9D202E; }
+.journal-social-actions svg { color: #9D202E; }
+.journal-back-link-bottom { display: flex; justify-content: center; margin: 45px auto 0; }
+.journal-disclaimer { width: min(720px, 100%); margin: 44px auto 0; padding: 20px 22px; background: #fbf8f4; border-left: 3px solid #D4AF37; color: #71686a; }
+.journal-disclaimer strong { color: #45383a; font: 600 14px/1.5 Montserrat, sans-serif; }
+.journal-disclaimer p { margin-top: 6px; font: 400 12px/1.75 Montserrat, sans-serif; }
+.journal-related { margin-top: 76px; }
+.journal-related-heading { margin-bottom: 30px; }
+.journal-related-heading h2 { font-size: 42px; }
+.journal-related-card .journal-card-image { height: 185px; }
+.journal-related-card h3 { font-size: 23px; }
+.journal-not-found { min-height: 50vh; display: grid; place-content: center; gap: 12px; text-align: center; }
+.journal-not-found a { color: #9D202E; }
+@keyframes journalReveal { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 1024px) {
+  .journal-featured-article { min-height: 350px; }
+  .journal-featured-image img { min-height: 350px; }
+  .journal-featured-copy { padding: 35px 30px; }
+  .journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .journal-card-image { height: 210px; }
+  .journal-slider-track { gap: 18px; }
+  .journal-slider-card { flex-basis: calc((100% - 18px) / 2); }
+}
+@media (max-width: 600px) {
+  .journal-page { padding-top: 110px; }
+  .journal-page-index { padding-top: 110px; }
+  .journal-section { padding: 61px 17px 68px; }
+  .journal-heading { margin-bottom: 27px; }
+  .journal-heading h2 { font-size: 43px; }
+  .journal-heading > p { font-size: 13px; }
+  .journal-grid { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .journal-carousel-tools { margin-top: -14px; }
+  .journal-slider-track { gap: 16px; }
+  .journal-slider-card { flex-basis: 100%; }
+  .journal-slider-card .journal-card-image { height: 215px; }
+  .journal-slider-card h3 { min-height: 0; font-size: 27px; }
+  .journal-all-link-wrap { margin-top: 22px; }
+  .journal-card { border-radius: 12px; }
+  .journal-card-image { height: 215px; }
+  .journal-card-content { padding: 18px 18px 20px; }
+  .journal-card h3 { font-size: 27px; }
+  .journal-card-content > p { font-size: 12px; }
+  .journal-detail { padding: 24px 17px 60px; }
+  .journal-article-header { margin: 34px auto 24px; }
+  .journal-article-header h1 { font-size: 45px; }
+  .journal-article-byline { gap: 7px 14px; font-size: 10px; }
+  .journal-hero-image { height: 245px; margin-bottom: 32px; border-radius: 11px; }
+  .journal-article-body { font-size: 14px; line-height: 1.85; }
+  .journal-article-body h2 { margin-top: 28px; font-size: 30px; }
+  .journal-article-body h3 { font-size: 24px; }
+  .journal-toc { padding: 18px 17px; }
+  .journal-toc ol { grid-template-columns: 1fr; }
+  .journal-social-actions { margin-top: -17px; }
+  .journal-disclaimer { margin-top: 32px; padding: 17px; }
+  .journal-related { margin-top: 55px; }
+  .journal-related-heading h2 { font-size: 38px; }
+  .journal-related-grid .journal-card-image { height: 185px; }
+  .journal-magazine-hero { margin-bottom: 36px; padding: 40px 12px 38px; }
+  .journal-magazine-hero h1 { font-size: 51px; }
+  .journal-magazine-hero p { font-size: 12px; }
+  .journal-featured-article { grid-template-columns: 1fr; margin-bottom: 52px; }
+  .journal-featured-image { height: 245px; }
+  .journal-featured-image img { min-height: 245px; }
+  .journal-featured-copy { min-height: 310px; padding: 35px 22px 24px; }
+  .journal-featured-copy h2 { font-size: 37px; }
+  .journal-featured-badge { top: 15px; right: 15px; }
+  .journal-filter-area { align-items: stretch; flex-direction: column; gap: 17px; }
+  .journal-filter-heading h2 { font-size: 35px; }
+  .journal-search { width: 100%; }
+  .journal-category-filters { flex-wrap: nowrap; margin-right: -17px; padding-right: 17px; overflow-x: auto; scrollbar-width: none; }
+  .journal-category-filters::-webkit-scrollbar { display: none; }
+  .journal-category-filters button { flex: 0 0 auto; }
+  .journal-card h3 { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal-card, .journal-card-image img, .journal-view-link svg { animation: none; transition: none; }
+  .journal-card:hover { transform: none; }
+}

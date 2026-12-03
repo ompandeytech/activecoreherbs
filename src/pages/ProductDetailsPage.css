@@ -411,17 +411,77 @@
   box-shadow: 0 6px 20px rgba(139, 46, 56, 0.3);
 }
 
-.product-details-buy-now { animation: buy-now-pulse 2.1s ease-in-out infinite; }
-@keyframes buy-now-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 5px 14px rgba(105, 20, 38, .2); }
-  50% { transform: scale(1.035); box-shadow: 0 9px 24px rgba(105, 20, 38, .34); }
+.product-details-buy-now,
+.why-love-buy-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  scale: 1;
+  animation: buyNowBreathing 4.2s ease-in-out infinite, buyNowGlow 3s ease-in-out infinite;
 }
-@media (prefers-reduced-motion: reduce) { .product-details-buy-now { animation: none; } }
+
+.product-details-buy-now::before,
+.why-love-buy-btn::before {
+  position: absolute;
+  z-index: 1;
+  top: -55%;
+  bottom: -55%;
+  left: 0;
+  width: 43%;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 10%, rgba(255, 255, 255, .12) 34%, rgba(255, 250, 223, .88) 50%, rgba(212, 175, 55, .58) 63%, transparent 88%);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-145%) skewX(-18deg);
+  animation: buyNowShimmer 3s ease-in-out infinite;
+}
+
+@keyframes buyNowBreathing {
+  0%, 100% { scale: 1; }
+  48% { scale: 1.035; }
+}
+
+@keyframes buyNowGlow {
+  0%, 100% { box-shadow: 0 5px 16px rgba(139, 30, 46, .3), 0 0 0 rgba(212, 175, 55, 0); }
+  52% { box-shadow: 0 8px 25px rgba(139, 30, 46, .48), 0 0 19px 3px rgba(212, 175, 55, .29); }
+}
+
+@keyframes buyNowGlowHover {
+  0%, 100% { box-shadow: 0 8px 23px rgba(139, 30, 46, .48), 0 0 17px 3px rgba(212, 175, 55, .3); }
+  52% { box-shadow: 0 10px 31px rgba(139, 30, 46, .62), 0 0 26px 5px rgba(212, 175, 55, .43); }
+}
+
+@keyframes buyNowShimmer {
+  0%, 9% { opacity: 0; transform: translateX(-145%) skewX(-18deg); }
+  15% { opacity: .9; }
+  34% { opacity: 0; transform: translateX(340%) skewX(-18deg); }
+  100% { opacity: 0; transform: translateX(340%) skewX(-18deg); }
+}
+
+.product-details-buy-now:hover,
+.why-love-buy-btn:hover {
+  animation-name: buyNowBreathing, buyNowGlowHover;
+}
+
+.product-details-buy-now:focus-visible,
+.why-love-buy-btn:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
 
 .product-details-buy-now:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(139, 46, 56, 0.4);
   background: #7A2530;
+}
+
+.product-details-buy-now > svg:first-child {
+  transform-origin: center bottom;
+  animation: buyNowBagMotion 3.6s ease-in-out infinite;
+}
+
+@keyframes buyNowBagMotion {
+  0%, 42%, 100% { transform: translateY(0) scale(1); }
+  51% { transform: translateY(-5px) scale(1.06); }
+  61% { transform: translateY(0) scale(.92, 1.08); }
+  70% { transform: translateY(-1px) scale(1.08); }
 }
 
 .product-details-add-to-cart {
@@ -1312,38 +1372,37 @@
 .why-love-buy-btn .why-love-buy-icon {
   display: inline-block;
   transform-origin: center bottom;
-  animation: whyLoveBagBounce 1.5s ease-in-out infinite;
+  animation: buyNowBagMotion 3.6s ease-in-out infinite;
 }
 
-@keyframes whyLoveBagBounce {
-  0%, 48%, 100% {
-    transform: translateY(0) rotate(0) scale(1);
-    filter: drop-shadow(0 0 0 rgba(212, 175, 55, 0));
-  }
-  59% {
-    transform: translateY(-9px) rotate(12deg) scale(1.04, 1.06);
-    filter: drop-shadow(0 0 8px rgba(212, 175, 55, .58));
-  }
-  70% {
-    transform: translateY(0) rotate(-4deg) scale(1.12, .82);
-    filter: drop-shadow(0 0 6px rgba(212, 175, 55, .4));
-  }
-  80% {
-    transform: translateY(-2px) rotate(2deg) scale(.98, 1.03);
-    filter: drop-shadow(0 0 3px rgba(212, 175, 55, .18));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .why-love-buy-btn .why-love-buy-icon {
-    animation: none;
-  }
-}
+.why-love-buy-btn > svg:last-child { transition: transform .24s ease; }
+.why-love-buy-btn:hover > svg:last-child { transform: translateX(4px); }
 
 .why-love-buy-btn:hover {
   background: #8a1a25;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(152, 31, 43, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-details-buy-now,
+  .why-love-buy-btn,
+  .product-details-buy-now::before,
+  .why-love-buy-btn::before,
+  .product-details-buy-now > svg:first-child,
+  .why-love-buy-btn .why-love-buy-icon,
+  .why-love-buy-btn > svg:last-child {
+    animation: none;
+    transition: none;
+  }
+
+  .product-details-buy-now,
+  .why-love-buy-btn { scale: 1; }
+
+  .product-details-buy-now::before,
+  .why-love-buy-btn::before { display: none; }
+
+  .product-details-buy-now:hover,
+  .why-love-buy-btn:hover { transform: none; }
 }
 
 @media (max-width: 1024px) {

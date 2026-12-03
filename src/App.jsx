@@ -13,6 +13,9 @@ import TermsConditionsPage from './pages/TermsConditionsPage';
 import CancellationRefundPolicyPage from './pages/CancellationRefundPolicyPage';
 import ShippingPolicyPage from './pages/ShippingPolicyPage';
 import ContactPage from './pages/ContactPage';
+import BlogIndexPage from './pages/BlogIndexPage';
+import BlogDetailPage from './pages/BlogDetailPage';
+import ScrollToTop from './components/ScrollToTop';
 import { ProfileProvider } from './context/ProfileContext';
 import { LanguageProvider } from './context/LanguageContext';
 
@@ -22,6 +25,7 @@ function App() {
     <CartProvider>
       <FloatingSocialWidget />
       <RegistrationPopup />
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/register" element={null} />
@@ -33,6 +37,8 @@ function App() {
         <Route path="/cancellation-refund-policy" element={<CancellationRefundPolicyPage />} />
         <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/blogs" element={<BlogIndexPage />} />
+        <Route path="/blogs/:slug" element={<BlogDetailPage />} />
         <Route path="/profile/orders/:orderId" element={<ProfilePage />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Routes>

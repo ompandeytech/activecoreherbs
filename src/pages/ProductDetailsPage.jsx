@@ -12,6 +12,7 @@ import Footer from '../components/Footer';
 import Testimonials from '../components/Testimonials';
 import CartDrawer from '../components/CartDrawer';
 import CheckoutModal from '../components/CheckoutModal';
+import BlogJournal from '../components/BlogJournal';
 import img1 from '../assets/images/img1.png';
 import img7 from '../assets/images/img7.png';
 import blackProductImage from '../assets/images/black.png';
@@ -776,6 +777,8 @@ const ProductDetailsPage = ({ useDefaultProduct = false }) => {
               </div>
             </section>
           )}
+
+          {useDefaultProduct && <BlogJournal />}
 
           {/* CTA Banner */}
           <section className="cta-banner">

@@ -102,6 +102,21 @@ const hindi = {
   "Premium quality and a good fit for men's wellness. The customer service is also excellent.": 'प्रीमियम गुणवत्ता और पुरुषों की सेहत के लिए अच्छा विकल्प। ग्राहक सेवा भी उत्कृष्ट है।',
   '2 days ago': '2 दिन पहले', '1 week ago': '1 सप्ताह पहले', '2 weeks ago': '2 सप्ताह पहले', '3 weeks ago': '3 सप्ताह पहले',
   'out of 5 stars': 'में से 5 सितारे',
+  'Wellness Journal': 'वेलनेस जर्नल', 'ACTIVE CORE HERBS JOURNAL': 'एक्टिव कोर हर्ब्स जर्नल',
+  'Explore Wellness, Naturally.': 'प्राकृतिक रूप से सेहत को जानें।',
+  'Discover expert insights, natural wellness knowledge and practical tips for a healthier lifestyle.': 'स्वस्थ जीवनशैली के लिए विशेषज्ञों की जानकारी, प्राकृतिक स्वास्थ्य ज्ञान और व्यावहारिक सुझाव जानें।',
+  'Featured Article': 'विशेष लेख', 'Read Full Article': 'पूरा लेख पढ़ें', 'Read Article': 'लेख पढ़ें',
+  'THE JOURNAL': 'जर्नल', 'Explore All Articles': 'सभी लेख देखें', 'Search articles': 'लेख खोजें',
+  'Search articles by title or topic': 'शीर्षक या विषय से लेख खोजें', 'Filter articles by category': 'श्रेणी के अनुसार लेख छाँटें',
+  'All Articles': 'सभी लेख', 'Men\'s Wellness': 'पुरुषों का स्वास्थ्य', Relationships: 'रिश्ते',
+  'Natural Herbs': 'प्राकृतिक जड़ी-बूटियाँ', Nutrition: 'पोषण', 'Healthy Lifestyle': 'स्वस्थ जीवनशैली',
+  articles: 'लेख', 'No articles found': 'कोई लेख नहीं मिला', 'Try another search term or category.': 'कोई अन्य शब्द या श्रेणी खोजें।',
+  'Clear filters': 'फ़िल्टर हटाएँ', 'Load More Articles': 'और लेख देखें', 'min read': 'मिनट का पठन',
+  'Back to Blogs': 'ब्लॉग पर वापस जाएँ', Blogs: 'ब्लॉग', 'Table of Contents': 'विषय-सूची',
+  Breadcrumb: 'ब्रेडक्रम्ब नेविगेशन', By: 'लेखक',
+  'Share Article': 'लेख साझा करें', 'Copy Link': 'लिंक कॉपी करें', 'Link copied': 'लिंक कॉपी हो गया',
+  'Related Articles': 'संबंधित लेख', 'Sources and further reading': 'स्रोत और आगे पढ़ें',
+  'All articles': 'सभी लेख', 'No results': 'कोई परिणाम नहीं',
 }
 
 export function LanguageProvider({ children }) {
